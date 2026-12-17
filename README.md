@@ -12,18 +12,56 @@ A professional-grade, driver-based framework for deploying **CAPEv2** malware an
 *   **CI/CD Ready**: Includes a matrix-based GitHub Actions pipeline for automated bundle generation and acceptance testing.
 *   **Threat Intelligence**: Integrated **MISP** IOC syncing, **YARA** rule management, and **Sigma** rule conversion for offline malware detection.
 *   **GUI Customization**: Enterprise CAPEv2 web theme with air-gap visual indicators and organizational branding support.
+*   **TUI Dashboard**: Real-time terminal dashboard (`cape-tui`) for air-gapped host monitoring.
+*   **Bundle Versioning**: Git-like bundle management with rollback, verification, and pruning.
+*   **Comprehensive Testing**: ShellCheck linting, BATS unit tests, integration matrix, acceptance validation.
 
 ## Documentation
 
 A beautiful, hosted version of this documentation is automatically deployed to your GitHub Pages site. You can also view the raw documentation in the `docs/` folder:
 
 - [Documentation Index](docs/index.md)
+- [Quick Start](docs/QUICKSTART.md)
+- [User Guide](docs/USER_GUIDE.md)
 - [Architecture Overview](docs/ARCHITECTURE.md)
 - [Operations Guide](docs/OPERATIONS.md)
 - [Hardening & Security](docs/HARDENING.md)
 - [Advanced Orchestration](docs/ADVANCED_ORCHESTRATION.md)
 - [Threat Intelligence](docs/THREAT_INTEL.md)
 - [GUI Customization](docs/GUI_CUSTOMIZATION.md)
+- [Testing](docs/TESTING.md)
+
+## Testing
+
+### Local Testing
+```bash
+# Static analysis (ShellCheck)
+shellcheck stages/stage-online.sh
+
+# Unit tests (BATS)
+bats tests/unit/
+
+# Bundle verification
+./tools/bundle-manager/bundle-manager.sh verify
+
+# Pre-flight check
+sudo ./tools/preflight.sh
+```
+
+### CI/CD Pipeline
+- **Matrix builds**: Ubuntu 22.04, Rocky 9 × KVM, ESXi
+- **Stages**: Lint → Prepare → Install KVM → Install CAPE → Collect → Acceptance
+- **Artifacts**: Bundles (30 days), Diagnostics on failure (7 days)
+- **Trigger**: Push, weekly schedule, or manual dispatch
+
+```bash
+# Manual trigger via GitHub CLI
+gh workflow run "CAPEv2 Air-Gapped Build Matrix" \
+  -f cape_ref=master \
+  -f distro=ubuntu-22.04 \
+  -f hypervisor=kvm \
+  -f dry_run=false
+```
 
 ## Getting Started
 

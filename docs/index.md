@@ -4,12 +4,15 @@ Welcome to the official documentation for the **CAPEv2 Air-Gap Build Kit**. This
 
 ## Quick Links
 
+- [Quick Start](QUICKSTART.md) — One-page cheat sheet for daily operations.
+- [User Guide](USER_GUIDE.md) — Complete end-to-end deployment and operations guide.
 - [Architecture Overview](ARCHITECTURE.md) - Understand the core design, drivers, and directory structure.
 - [Operations Guide](OPERATIONS.md) - Step-by-step instructions for staging and offline deployment.
 - [Hardening & Security](HARDENING.md) - Anti-VM evasion, GPG signing, and network isolation.
 - [Advanced Orchestration](ADVANCED_ORCHESTRATION.md) - Unattended provisioning, API smoke tests, and telemetry.
 - [Threat Intelligence](THREAT_INTEL.md) - MISP IOC syncing, YARA rules, and Sigma rule conversion.
 - [GUI Customization](GUI_CUSTOMIZATION.md) - Enterprise CAPEv2 web theme and branding.
+- [Testing](TESTING.md) - Test strategy, running tests locally, CI/CD validation.
 
 ## Features at a Glance
 

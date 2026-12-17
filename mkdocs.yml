@@ -16,12 +16,14 @@ theme:
 nav:
   - Home: index.md
   - Quick Start: QUICKSTART.md
+  - User Guide: USER_GUIDE.md
   - Architecture: ARCHITECTURE.md
   - Operations Guide: OPERATIONS.md
   - Hardening & Security: HARDENING.md
   - Advanced Orchestration: ADVANCED_ORCHESTRATION.md
   - Threat Intelligence: THREAT_INTEL.md
   - GUI Customization: GUI_CUSTOMIZATION.md
+  - Testing: TESTING.md
 
 markdown_extensions:
   - admonition
