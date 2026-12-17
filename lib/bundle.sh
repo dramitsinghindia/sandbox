@@ -141,8 +141,27 @@ extract_cape_tree_tarball() {
 }
 
 # -----------------------------------------------------------------------------
-# SBOM generation
+# Bundle Signing (Integrity)
 # -----------------------------------------------------------------------------
+sign_bundle() {
+  local key_id=$1
+  log "Signing bundle with GPG key: $key_id"
+  gpg --batch --yes --local-user "$key_id" --detach-sign --armor "$BUNDLE_DIR/SHA256SUMS"
+  log "  Signature created: SHA256SUMS.asc"
+}
+
+verify_bundle_signature() {
+  local pub_key=$1
+  log "Verifying GPG signature"
+  if [[ -f $pub_key ]]; then
+    gpg --import "$pub_key" >/dev/null 2>&1
+  fi
+  gpg --batch --verify "$BUNDLE_DIR/SHA256SUMS.asc" "$BUNDLE_DIR/SHA256SUMS" \
+    || die "GPG Signature verification failed! The bundle may have been tampered with."
+}
+
+export -f sign_bundle verify_bundle_signature
+
 generate_sbom() {
   log "Generating SBOM (CycloneDX)"
   # Simplified SBOM: listing all installed packages

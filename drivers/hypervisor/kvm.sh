@@ -65,6 +65,14 @@ vm_create() {
   # Build virt-install command
   local nic_model="$network_model"
   local extra_disks=()
+  local qemu_args=()
+
+  # Anti-VM Hardening: Mask virtualization signatures
+  qemu_args+=(
+    "--sysinfo" "type=smbios,system.manufacturer=Dell_Inc.,system.product=OptiPlex_7090,system.version=1.0.0"
+    "--qemu-commandline=-cpu host,kvm=off,hv_vendor_id=genuineintel"
+  )
+
   if [[ $platform == windows ]]; then
     [[ -n ${VIRTIO_ISO:-} ]] && extra_disks+=(--disk "path=$VIRTIO_ISO,device=cdrom,bus=sata")
   else
@@ -72,7 +80,8 @@ vm_create() {
   fi
 
   virt-install \
-    --name "$name" --memory "$ram" --vcpus "$vcpus" --cpu host-passthrough \
+    --name "$name" --memory "$ram" --vcpus "$vcpus" \
+    "${qemu_args[@]}" \
     --os-variant "$os_variant" \
     --disk "path=$disk,format=qcow2,bus=sata" \
     --cdrom "$iso" \
