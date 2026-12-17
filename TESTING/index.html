@@ -1,0 +1,1982 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Enterprise-grade, modular air-gapped malware analysis lab deployment kit.">
+      
+      
+        <meta name="author" content="Security Engineering Team">
+      
+      
+      
+        <link rel="prev" href="../GUI_CUSTOMIZATION/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Testing - CAPEv2 Air-Gap Build Kit</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#testing-guide" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="CAPEv2 Air-Gap Build Kit" class="md-header__button md-logo" aria-label="CAPEv2 Air-Gap Build Kit" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CAPEv2 Air-Gap Build Kit
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Testing
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../QUICKSTART/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Quick Start
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../USER_GUIDE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  User Guide
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../OPERATIONS/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations Guide
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../HARDENING/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Hardening & Security
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../ADVANCED_ORCHESTRATION/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Advanced Orchestration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../THREAT_INTEL/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Threat Intelligence
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../GUI_CUSTOMIZATION/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  GUI Customization
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Testing
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="CAPEv2 Air-Gap Build Kit" class="md-nav__button md-logo" aria-label="CAPEv2 Air-Gap Build Kit" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CAPEv2 Air-Gap Build Kit
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../QUICKSTART/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OPERATIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HARDENING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardening & Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADVANCED_ORCHESTRATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced Orchestration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../THREAT_INTEL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat Intelligence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GUI_CUSTOMIZATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GUI Customization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-test-pyramid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Test Pyramid
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-static-analysis-shellcheck" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Static Analysis (ShellCheck)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Static Analysis (ShellCheck)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-unit-tests-bats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Unit Tests (BATS)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Unit Tests (BATS)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Framework
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ci_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adding-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding Tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#current-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Current Coverage
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-component-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Component Tests
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Component Tests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bundle-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bundle Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#driver-smoke-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Driver Smoke Tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intel-sync-test-staging-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intel Sync Test (staging only)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-integration-tests-ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Integration Tests (CI)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Integration Tests (CI)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#github-actions-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitHub Actions Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#matrix-cimatrixyaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matrix (ci/matrix.yaml)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#running-full-matrix-locally-requires-runners" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running Full Matrix Locally (requires runners)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-deployment-validation-air-gapped-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Deployment Validation (Air-Gapped Host)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Deployment Validation (Air-Gapped Host)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pre-flight-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pre-Flight Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-deployment-health-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Post-Deployment Health Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acceptance-test-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acceptance Test Script
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-test-fixtures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Test Fixtures
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-continuous-testing-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Continuous Testing Checklist
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Continuous Testing Checklist">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#on-every-pr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On Every PR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#on-every-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On Every Release
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quarterly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quarterly
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-debugging-failed-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Debugging Failed Tests
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Debugging Failed Tests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shellcheck-false-positives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ShellCheck False Positives
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bats-debugging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BATS Debugging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ci-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CI Logs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-adding-new-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Adding New Tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-test-commands-quick-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Test Commands Quick Reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-test-pyramid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Test Pyramid
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-static-analysis-shellcheck" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Static Analysis (ShellCheck)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Static Analysis (ShellCheck)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-unit-tests-bats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Unit Tests (BATS)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Unit Tests (BATS)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Framework
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ci_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adding-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding Tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#current-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Current Coverage
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-component-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Component Tests
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Component Tests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bundle-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bundle Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#driver-smoke-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Driver Smoke Tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intel-sync-test-staging-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intel Sync Test (staging only)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-integration-tests-ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Integration Tests (CI)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Integration Tests (CI)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#github-actions-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitHub Actions Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#matrix-cimatrixyaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matrix (ci/matrix.yaml)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#running-full-matrix-locally-requires-runners" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running Full Matrix Locally (requires runners)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-deployment-validation-air-gapped-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Deployment Validation (Air-Gapped Host)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Deployment Validation (Air-Gapped Host)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pre-flight-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pre-Flight Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-deployment-health-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Post-Deployment Health Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acceptance-test-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acceptance Test Script
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-test-fixtures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Test Fixtures
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-continuous-testing-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Continuous Testing Checklist
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Continuous Testing Checklist">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#on-every-pr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On Every PR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#on-every-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On Every Release
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quarterly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quarterly
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-debugging-failed-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Debugging Failed Tests
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Debugging Failed Tests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shellcheck-false-positives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ShellCheck False Positives
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bats-debugging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BATS Debugging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ci-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CI Logs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-adding-new-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Adding New Tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-test-commands-quick-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Test Commands Quick Reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="testing-guide">Testing Guide<a class="headerlink" href="#testing-guide" title="Permanent link">&para;</a></h1>
+<p>This document describes the testing strategy, how to run tests locally, and how to validate deployments in the CI/CD pipeline.</p>
+<hr />
+<h2 id="1-test-pyramid">1. Test Pyramid<a class="headerlink" href="#1-test-pyramid" title="Permanent link">&para;</a></h2>
+<div class="codehilite"><pre><span></span><code>                    ┌─────────────┐
+                    │   E2E       │  ← Full air-gap deployment (CI)
+                    │  (Integration)│
+               ┌────┴──────┴────┐
+               │  Component    │  ← Driver tests, bundle verify
+               │  (Integration)│
+         ┌─────┴───────┴─────┐
+         │      Unit         │  ← BATS (lib/core.sh, bundle.sh)
+         │    (BATS)         │
+    ┌────┴────────────┴────┐
+    │   Static Analysis    │  ← ShellCheck (all .sh files)
+    └──────────────────────┘
+</code></pre></div>
+
+<hr />
+<h2 id="2-static-analysis-shellcheck">2. Static Analysis (ShellCheck)<a class="headerlink" href="#2-static-analysis-shellcheck" title="Permanent link">&para;</a></h2>
+<h3 id="ci">CI<a class="headerlink" href="#ci" title="Permanent link">&para;</a></h3>
+<p>Runs automatically in GitHub Actions (<code>lint-and-test</code> job) on every push.</p>
+<h3 id="local">Local<a class="headerlink" href="#local" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Install</span>
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>shellcheck<span class="w">  </span><span class="c1"># or: brew install shellcheck</span>
+
+<span class="c1"># Run on all scripts</span>
+find<span class="w"> </span>.<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.sh"</span><span class="w"> </span>-not<span class="w"> </span>-path<span class="w"> </span><span class="s2">"*/.staging-state/*"</span><span class="w"> </span>-exec<span class="w"> </span>shellcheck<span class="w"> </span><span class="o">{}</span><span class="w"> </span>+
+
+<span class="c1"># With project config (.shellcheckrc)</span>
+shellcheck<span class="w"> </span>stages/stage-online.sh
+</code></pre></div>
+
+<h3 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h3>
+<p><code>.shellcheckrc</code> excludes:
+- <code>SC1090</code> / <code>SC1091</code> — dynamic sourcing (drivers, config)</p>
+<hr />
+<h2 id="3-unit-tests-bats">3. Unit Tests (BATS)<a class="headerlink" href="#3-unit-tests-bats" title="Permanent link">&para;</a></h2>
+<h3 id="framework">Framework<a class="headerlink" href="#framework" title="Permanent link">&para;</a></h3>
+<p><strong>BATS</strong> (Bash Automated Testing System) — tests pure Bash functions in isolation.</p>
+<h3 id="ci_1">CI<a class="headerlink" href="#ci_1" title="Permanent link">&para;</a></h3>
+<p>Runs in <code>lint-and-test</code> job: <code>bats tests/unit/test_core.sh</code></p>
+<h3 id="local_1">Local<a class="headerlink" href="#local_1" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Install</span>
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>bats<span class="w">  </span><span class="c1"># or: brew install bats-core</span>
+
+<span class="c1"># Run all unit tests</span>
+bats<span class="w"> </span>tests/unit/
+
+<span class="c1"># Run specific test file</span>
+bats<span class="w"> </span>tests/unit/test_core.sh
+
+<span class="c1"># Verbose</span>
+bats<span class="w"> </span>-t<span class="w"> </span>tests/unit/test_core.sh
+</code></pre></div>
+
+<h3 id="adding-tests">Adding Tests<a class="headerlink" href="#adding-tests" title="Permanent link">&para;</a></h3>
+<p>Create <code>tests/unit/test_&lt;module&gt;.sh</code>:</p>
+<div class="codehilite"><pre><span></span><code><span class="ch">#!/usr/bin/env bats</span>
+load<span class="w"> </span><span class="s1">'../../lib/core.sh'</span>
+
+@test<span class="w"> </span><span class="s2">"version_ge handles equal versions"</span><span class="w"> </span><span class="o">{</span>
+<span class="w">  </span>run<span class="w"> </span>version_ge<span class="w"> </span><span class="s2">"1.0.0"</span><span class="w"> </span><span class="s2">"1.0.0"</span>
+<span class="w">  </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$status</span><span class="s2">"</span><span class="w"> </span>-eq<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]</span>
+<span class="o">}</span>
+
+@test<span class="w"> </span><span class="s2">"version_ge detects newer"</span><span class="w"> </span><span class="o">{</span>
+<span class="w">  </span>run<span class="w"> </span>version_ge<span class="w"> </span><span class="s2">"2.0.0"</span><span class="w"> </span><span class="s2">"1.9.9"</span>
+<span class="w">  </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$status</span><span class="s2">"</span><span class="w"> </span>-eq<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]</span>
+<span class="o">}</span>
+
+@test<span class="w"> </span><span class="s2">"version_ge detects older"</span><span class="w"> </span><span class="o">{</span>
+<span class="w">  </span>run<span class="w"> </span>version_ge<span class="w"> </span><span class="s2">"1.0.0"</span><span class="w"> </span><span class="s2">"2.0.0"</span>
+<span class="w">  </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$status</span><span class="s2">"</span><span class="w"> </span>-eq<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">]</span>
+<span class="o">}</span>
+</code></pre></div>
+
+<h3 id="current-coverage">Current Coverage<a class="headerlink" href="#current-coverage" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lib/core.sh</code></td>
+<td><code>version_ge</code>, <code>load_main_config</code>, <code>ini_*</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-component-tests">4. Component Tests<a class="headerlink" href="#4-component-tests" title="Permanent link">&para;</a></h2>
+<h3 id="bundle-verification">Bundle Verification<a class="headerlink" href="#bundle-verification" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># After staging collect</span>
+sha256sum<span class="w"> </span>-c<span class="w"> </span>/srv/capev2-bundle.tar.sha256
+
+<span class="c1"># Using bundle-manager</span>
+./tools/bundle-manager/bundle-manager.sh<span class="w"> </span>verify
+</code></pre></div>
+
+<h3 id="driver-smoke-tests">Driver Smoke Tests<a class="headerlink" href="#driver-smoke-tests" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Test distro driver loads</span>
+<span class="nb">source</span><span class="w"> </span>./drivers/distro/ubuntu.sh
+detect_distro<span class="w">  </span><span class="c1"># should set DETECTED_ID=ubuntu</span>
+
+<span class="c1"># Test hypervisor driver</span>
+<span class="nb">source</span><span class="w"> </span>./drivers/hypervisor/kvm.sh
+hypervisor_check<span class="w">  </span><span class="c1"># should return 0 if KVM available</span>
+</code></pre></div>
+
+<h3 id="intel-sync-test-staging-only">Intel Sync Test (staging only)<a class="headerlink" href="#intel-sync-test-staging-only" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Dry-run MISP (requires MISP_URL + API_KEY)</span>
+<span class="nv">MISP_URL</span><span class="o">=</span>https://test<span class="w"> </span><span class="nv">MISP_API_KEY</span><span class="o">=</span><span class="nb">test</span><span class="w"> </span>./intel/misp/misp-intel.sh<span class="w"> </span>misp_sync
+
+<span class="c1"># YARA sync (no auth needed)</span>
+./intel/yara/yara-manager.sh<span class="w"> </span>yara_sync
+</code></pre></div>
+
+<hr />
+<h2 id="5-integration-tests-ci">5. Integration Tests (CI)<a class="headerlink" href="#5-integration-tests-ci" title="Permanent link">&para;</a></h2>
+<h3 id="github-actions-pipeline">GitHub Actions Pipeline<a class="headerlink" href="#github-actions-pipeline" title="Permanent link">&para;</a></h3>
+<p>The <code>build</code> job runs on self-hosted runners matching the matrix:</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Command</th>
+<th>Validates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>prepare</code></td>
+<td><code>stage-online.sh prepare</code></td>
+<td>Baseline snapshot</td>
+</tr>
+<tr>
+<td><code>install-kvm</code></td>
+<td><code>stage-online.sh install-kvm</code></td>
+<td>Hypervisor install</td>
+</tr>
+<tr>
+<td><code>install-cape</code></td>
+<td><code>stage-online.sh install-cape</code></td>
+<td>CAPE + Python + community</td>
+</tr>
+<tr>
+<td><code>collect</code></td>
+<td><code>stage-online.sh collect</code></td>
+<td>Bundle creation + SBOM</td>
+</tr>
+<tr>
+<td><code>verify</code></td>
+<td><code>sha256sum -c</code></td>
+<td>Bundle integrity</td>
+</tr>
+<tr>
+<td><code>acceptance</code></td>
+<td><code>install-offline.sh host → vm</code></td>
+<td>Offline deployment</td>
+</tr>
+</tbody>
+</table>
+<h3 id="matrix-cimatrixyaml">Matrix (ci/matrix.yaml)<a class="headerlink" href="#matrix-cimatrixyaml" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="nt">matrix</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">include</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">distro</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-22.04</span>
+<span class="w">      </span><span class="nt">hypervisor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kvm</span>
+<span class="w">      </span><span class="nt">netsim</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">inetsim</span>
+<span class="w">      </span><span class="nt">guests</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">standard</span>
+<span class="w">      </span><span class="nt">labels</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">self-hosted</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">ubuntu-22.04</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">kvm</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">distro</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rocky-9</span>
+<span class="w">      </span><span class="nt">hypervisor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kvm</span>
+<span class="w">      </span><span class="nt">netsim</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">inetsim</span>
+<span class="w">      </span><span class="nt">guests</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">standard</span>
+<span class="w">      </span><span class="nt">labels</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">self-hosted</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">rocky-9</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">kvm</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">distro</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-22.04</span>
+<span class="w">      </span><span class="nt">hypervisor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">esxi</span>
+<span class="w">      </span><span class="nt">netsim</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">inetsim</span>
+<span class="w">      </span><span class="nt">guests</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">standard</span>
+<span class="w">      </span><span class="nt">labels</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">self-hosted</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">ubuntu-22.04</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">esxi</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+
+<h3 id="running-full-matrix-locally-requires-runners">Running Full Matrix Locally (requires runners)<a class="headerlink" href="#running-full-matrix-locally-requires-runners" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Trigger via GitHub CLI</span>
+gh<span class="w"> </span>workflow<span class="w"> </span>run<span class="w"> </span><span class="s2">"CAPEv2 Air-Gapped Build Matrix"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-f<span class="w"> </span><span class="nv">cape_ref</span><span class="o">=</span>master<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-f<span class="w"> </span><span class="nv">distro</span><span class="o">=</span>all<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-f<span class="w"> </span><span class="nv">hypervisor</span><span class="o">=</span>all<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-f<span class="w"> </span><span class="nv">dry_run</span><span class="o">=</span><span class="nb">false</span>
+</code></pre></div>
+
+<hr />
+<h2 id="6-deployment-validation-air-gapped-host">6. Deployment Validation (Air-Gapped Host)<a class="headerlink" href="#6-deployment-validation-air-gapped-host" title="Permanent link">&para;</a></h2>
+<h3 id="pre-flight-check">Pre-Flight Check<a class="headerlink" href="#pre-flight-check" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>./tools/preflight.sh
+<span class="c1"># Checks: VT-x, RAM, disk, kernel modules, OS version, tools</span>
+</code></pre></div>
+
+<h3 id="post-deployment-health-check">Post-Deployment Health Check<a class="headerlink" href="#post-deployment-health-check" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 1. Services</span>
+systemctl<span class="w"> </span>status<span class="w"> </span>cape<span class="w"> </span>cape-web<span class="w"> </span>libvirtd<span class="w"> </span>postgresql<span class="w"> </span>mongod<span class="w"> </span>inetsim-cape
+
+<span class="c1"># 2. VMs</span>
+virsh<span class="w"> </span>list<span class="w"> </span>--all
+virsh<span class="w"> </span>domstate<span class="w"> </span>win10
+
+<span class="c1"># 3. CAPE API</span>
+curl<span class="w"> </span>http://127.0.0.1:8000/api/tasks/list/
+
+<span class="c1"># 4. Intel freshness</span>
+ls<span class="w"> </span>-la<span class="w"> </span>/opt/CAPEv2/data/intel/
+
+<span class="c1"># 5. TUI dashboard</span>
+cape-tui
+</code></pre></div>
+
+<h3 id="acceptance-test-script">Acceptance Test Script<a class="headerlink" href="#acceptance-test-script" title="Permanent link">&para;</a></h3>
+<p>Create <code>ci/test-acceptance.sh</code> (runs in CI after deployment):</p>
+<div class="codehilite"><pre><span></span><code><span class="ch">#!/usr/bin/env bash</span>
+<span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail
+
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"[+] Checking CAPE services..."</span>
+<span class="k">for</span><span class="w"> </span>svc<span class="w"> </span><span class="k">in</span><span class="w"> </span>cape<span class="w"> </span>cape-web<span class="w"> </span>libvirtd<span class="w"> </span>postgresql<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span>systemctl<span class="w"> </span>is-active<span class="w"> </span><span class="s2">"</span><span class="nv">$svc</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"FAIL: </span><span class="nv">$svc</span><span class="s2"> not active"</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+<span class="k">done</span>
+
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"[+] Checking VMs..."</span>
+<span class="k">for</span><span class="w"> </span>vm<span class="w"> </span><span class="k">in</span><span class="w"> </span>win10<span class="w"> </span>ubuntu<span class="w"> </span>rocky<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span>virsh<span class="w"> </span>domstate<span class="w"> </span><span class="s2">"</span><span class="nv">$vm</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-q<span class="w"> </span>running<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"FAIL: </span><span class="nv">$vm</span><span class="s2"> not running"</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+<span class="k">done</span>
+
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"[+] Checking CAPE API..."</span>
+curl<span class="w"> </span>-sf<span class="w"> </span>http://127.0.0.1:8000/api/tasks/list/<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"FAIL: API unreachable"</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"[+] All checks passed!"</span>
+</code></pre></div>
+
+<hr />
+<h2 id="7-test-fixtures">7. Test Fixtures<a class="headerlink" href="#7-test-fixtures" title="Permanent link">&para;</a></h2>
+<p>Location: <code>tests/fixtures/</code></p>
+<table>
+<thead>
+<tr>
+<th>Fixture</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sample_test.py</code></td>
+<td>Harmless Python file for API smoke test</td>
+</tr>
+<tr>
+<td><code>eicar.txt</code></td>
+<td>EICAR test string for YARA/malware detection validation</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-continuous-testing-checklist">8. Continuous Testing Checklist<a class="headerlink" href="#8-continuous-testing-checklist" title="Permanent link">&para;</a></h2>
+<h3 id="on-every-pr">On Every PR<a class="headerlink" href="#on-every-pr" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[ ] ShellCheck passes</li>
+<li>[ ] BATS unit tests pass</li>
+<li>[ ] No new shellcheck warnings introduced</li>
+</ul>
+<h3 id="on-every-release">On Every Release<a class="headerlink" href="#on-every-release" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[ ] Full matrix builds (ubuntu-22.04, rocky-9 × kvm, esxi)</li>
+<li>[ ] Bundle verification passes</li>
+<li>[ ] Acceptance tests pass on deployed host</li>
+<li>[ ] SBOM generated and valid</li>
+<li>[ ] GPG signature verifies (if signing enabled)</li>
+</ul>
+<h3 id="quarterly">Quarterly<a class="headerlink" href="#quarterly" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[ ] Update YARA/Sigma rules and re-test</li>
+<li>[ ] Rotate MISP test credentials</li>
+<li>[ ] Validate rollback procedure</li>
+<li>[ ] Review diagnostic collection on failure</li>
+</ul>
+<hr />
+<h2 id="9-debugging-failed-tests">9. Debugging Failed Tests<a class="headerlink" href="#9-debugging-failed-tests" title="Permanent link">&para;</a></h2>
+<h3 id="shellcheck-false-positives">ShellCheck False Positives<a class="headerlink" href="#shellcheck-false-positives" title="Permanent link">&para;</a></h3>
+<p>Add directive in script:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># shellcheck disable=SC2034  # unused variable (intentional)</span>
+</code></pre></div>
+
+<h3 id="bats-debugging">BATS Debugging<a class="headerlink" href="#bats-debugging" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code>bats<span class="w"> </span>--verbose-run<span class="w"> </span>tests/unit/test_core.sh
+<span class="c1"># Or add `set -x` in test setup</span>
+</code></pre></div>
+
+<h3 id="ci-logs">CI Logs<a class="headerlink" href="#ci-logs" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Go to Actions → failed workflow</li>
+<li>Expand the failing step</li>
+<li>Look for <code>FAIL:</code> or <code>ERROR:</code> prefixes</li>
+<li>Download <code>capev2-diagnostics-*</code> artifact if available</li>
+</ol>
+<hr />
+<h2 id="10-adding-new-tests">10. Adding New Tests<a class="headerlink" href="#10-adding-new-tests" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Unit</strong>: Add <code>tests/unit/test_&lt;module&gt;.sh</code> with BATS</li>
+<li><strong>Component</strong>: Add test function to relevant driver</li>
+<li><strong>Integration</strong>: Extend <code>ci/test-acceptance.sh</code></li>
+<li><strong>Matrix</strong>: Add entry to <code>ci/matrix.yaml</code> with runner labels</li>
+</ol>
+<hr />
+<h2 id="11-test-commands-quick-reference">11. Test Commands Quick Reference<a class="headerlink" href="#11-test-commands-quick-reference" title="Permanent link">&para;</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Static analysis</span>
+shellcheck<span class="w"> </span>stages/stage-online.sh
+
+<span class="c1"># Unit tests</span>
+bats<span class="w"> </span>tests/unit/
+
+<span class="c1"># Bundle verify</span>
+./tools/bundle-manager/bundle-manager.sh<span class="w"> </span>verify
+
+<span class="c1"># Pre-flight</span>
+sudo<span class="w"> </span>./tools/preflight.sh
+
+<span class="c1"># Full acceptance (on deployed host)</span>
+sudo<span class="w"> </span>./ci/test-acceptance.sh
+
+<span class="c1"># Diagnostics (on failure)</span>
+sudo<span class="w"> </span>./tools/diagnostics.sh
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

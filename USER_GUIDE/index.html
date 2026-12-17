@@ -1,0 +1,3084 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Enterprise-grade, modular air-gapped malware analysis lab deployment kit.">
+      
+      
+        <meta name="author" content="Security Engineering Team">
+      
+      
+      
+        <link rel="prev" href="../QUICKSTART/">
+      
+      
+        <link rel="next" href="../ARCHITECTURE/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>User Guide - CAPEv2 Air-Gap Build Kit</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#user-guide" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="CAPEv2 Air-Gap Build Kit" class="md-header__button md-logo" aria-label="CAPEv2 Air-Gap Build Kit" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CAPEv2 Air-Gap Build Kit
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              User Guide
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../QUICKSTART/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Quick Start
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  User Guide
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../ARCHITECTURE/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../OPERATIONS/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations Guide
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../HARDENING/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Hardening & Security
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../ADVANCED_ORCHESTRATION/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Advanced Orchestration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../THREAT_INTEL/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Threat Intelligence
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../GUI_CUSTOMIZATION/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  GUI Customization
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../TESTING/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Testing
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="CAPEv2 Air-Gap Build Kit" class="md-nav__button md-logo" aria-label="CAPEv2 Air-Gap Build Kit" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CAPEv2 Air-Gap Build Kit
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../QUICKSTART/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Guide
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table of Contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Concepts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supported-platforms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supported Platforms
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prerequisites">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#staging-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Staging Host
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#target-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Target Host
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#media-transfer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Media Transfer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#detailed-staging-online" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detailed Staging (Online)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Detailed Staging (Online)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-0-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 0: Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-1-prepare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Prepare
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-install-hypervisor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Install Hypervisor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-install-cape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Install CAPE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-collect-bundle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Collect Bundle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-version-verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Version &amp; Verify
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#detailed-deployment-offline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detailed Deployment (Offline)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Detailed Deployment (Offline)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-pre-flight-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Pre-Flight Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-unpack-bundle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Unpack Bundle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-select-bundle-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Select Bundle Version
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-host-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Host Deployment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-vm-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: VM Deployment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-6-guest-preparation-automatic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: Guest Preparation (Automatic)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-7-snapshot-clean-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 7: Snapshot Clean State
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-8-start-analysis-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 8: Start Analysis Services
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#guest-vm-preparation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guest VM Preparation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Guest VM Preparation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#windows-autounattendxml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows (Autounattend.xml)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#linux-cloud-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux (cloud-init)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manual-guest-prep-if-unattended-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual Guest Prep (if unattended fails)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operations-maintenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operations &amp; Maintenance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Operations &amp; Maintenance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#daily-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Daily Operations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#updating-cape-code-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating CAPE (Code Only)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#updating-threat-intel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating Threat Intel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#guest-snapshot-rotation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guest Snapshot Rotation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#threat-intelligence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Threat Intelligence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Threat Intelligence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#misp-iocs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MISP (IOCs)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#yara-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YARA Rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sigma-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sigma Rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gui-tui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GUI &amp; TUI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="GUI &amp; TUI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cape-web-ui-theme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPE Web UI Theme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tui-dashboard-cape-tui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TUI Dashboard (cape-tui)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bundle-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bundle Management
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bundle Management">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bundle-metadata-stored-in-srvcapev2-bundlesmetaversionjson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bundle Metadata (stored in /srv/capev2-bundles/.meta/&lt;version&gt;.json)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#common-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common Issues
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diagnostic-collection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnostic Collection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#log-locations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log Locations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#emergency-rollback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Emergency Rollback
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#advanced-topics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Advanced Topics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Advanced Topics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#custom-driver-development" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Custom Driver Development
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cicd-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CI/CD Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-pages-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitHub Pages Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gpg-bundle-signing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GPG Bundle Signing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sbom-software-bill-of-materials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SBOM (Software Bill of Materials)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Paths
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#useful-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Useful Commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation Index
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Support
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OPERATIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HARDENING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardening & Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADVANCED_ORCHESTRATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced Orchestration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../THREAT_INTEL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat Intelligence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GUI_CUSTOMIZATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GUI Customization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TESTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table of Contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Concepts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supported-platforms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supported Platforms
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prerequisites">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#staging-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Staging Host
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#target-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Target Host
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#media-transfer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Media Transfer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#detailed-staging-online" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detailed Staging (Online)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Detailed Staging (Online)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-0-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 0: Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-1-prepare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Prepare
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-install-hypervisor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Install Hypervisor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-install-cape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Install CAPE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-collect-bundle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Collect Bundle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-version-verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Version &amp; Verify
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#detailed-deployment-offline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detailed Deployment (Offline)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Detailed Deployment (Offline)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-pre-flight-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Pre-Flight Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-unpack-bundle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Unpack Bundle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-select-bundle-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Select Bundle Version
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-host-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Host Deployment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-vm-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: VM Deployment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-6-guest-preparation-automatic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: Guest Preparation (Automatic)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-7-snapshot-clean-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 7: Snapshot Clean State
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-8-start-analysis-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 8: Start Analysis Services
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#guest-vm-preparation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guest VM Preparation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Guest VM Preparation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#windows-autounattendxml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows (Autounattend.xml)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#linux-cloud-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux (cloud-init)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manual-guest-prep-if-unattended-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual Guest Prep (if unattended fails)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operations-maintenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operations &amp; Maintenance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Operations &amp; Maintenance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#daily-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Daily Operations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#updating-cape-code-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating CAPE (Code Only)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#updating-threat-intel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating Threat Intel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#guest-snapshot-rotation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guest Snapshot Rotation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#threat-intelligence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Threat Intelligence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Threat Intelligence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#misp-iocs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MISP (IOCs)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#yara-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YARA Rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sigma-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sigma Rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gui-tui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GUI &amp; TUI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="GUI &amp; TUI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cape-web-ui-theme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPE Web UI Theme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tui-dashboard-cape-tui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TUI Dashboard (cape-tui)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bundle-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bundle Management
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bundle Management">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bundle-metadata-stored-in-srvcapev2-bundlesmetaversionjson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bundle Metadata (stored in /srv/capev2-bundles/.meta/&lt;version&gt;.json)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#common-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common Issues
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diagnostic-collection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnostic Collection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#log-locations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log Locations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#emergency-rollback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Emergency Rollback
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#advanced-topics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Advanced Topics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Advanced Topics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#custom-driver-development" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Custom Driver Development
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cicd-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CI/CD Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-pages-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitHub Pages Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gpg-bundle-signing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GPG Bundle Signing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sbom-software-bill-of-materials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SBOM (Software Bill of Materials)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Paths
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#useful-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Useful Commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation Index
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Support
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="user-guide">User Guide<a class="headerlink" href="#user-guide" title="Permanent link">&para;</a></h1>
+<p>Complete end-to-end guide for deploying and operating the CAPEv2 Air-Gap Build Kit.</p>
+<hr />
+<h2 id="table-of-contents">Table of Contents<a class="headerlink" href="#table-of-contents" title="Permanent link">&para;</a></h2>
+<ol>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#architecture">Architecture</a></li>
+<li><a href="#prerequisites">Prerequisites</a></li>
+<li><a href="#quick-start">Quick Start</a></li>
+<li><a href="#detailed-staging-online">Detailed Staging (Online)</a></li>
+<li><a href="#detailed-deployment-offline">Detailed Deployment (Offline)</a></li>
+<li><a href="#guest-vm-preparation">Guest VM Preparation</a></li>
+<li><a href="#operations--maintenance">Operations &amp; Maintenance</a></li>
+<li><a href="#threat-intelligence">Threat Intelligence</a></li>
+<li><a href="#gui--tui">GUI &amp; TUI</a></li>
+<li><a href="#bundle-management">Bundle Management</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#advanced-topics">Advanced Topics</a></li>
+</ol>
+<hr />
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>The <strong>CAPEv2 Air-Gap Build Kit</strong> enables deployment of a fully-functional CAPEv2 malware analysis sandbox into <strong>completely isolated (air-gapped) networks</strong>.</p>
+<h3 id="key-concepts">Key Concepts<a class="headerlink" href="#key-concepts" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Staging Host</strong></td>
+<td>Internet-connected machine that builds the bundle (same OS as target)</td>
+</tr>
+<tr>
+<td><strong>Target Host</strong></td>
+<td>Air-gapped machine where CAPE runs</td>
+</tr>
+<tr>
+<td><strong>Bundle</strong></td>
+<td>Self-contained tarball with packages, overlays, wheels, guest tools, intel</td>
+</tr>
+<tr>
+<td><strong>Drivers</strong></td>
+<td>Modular components for distro, hypervisor, netsim, database</td>
+</tr>
+<tr>
+<td><strong>Intel</strong></td>
+<td>MISP IOCs, YARA rules, Sigma rules — synced online, deployed offline</td>
+</tr>
+</tbody>
+</table>
+<h3 id="supported-platforms">Supported Platforms<a class="headerlink" href="#supported-platforms" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Distro</strong></td>
+<td>Ubuntu 22.04/24.04, Debian 12, Rocky 9, Alma 9, RHEL 9</td>
+</tr>
+<tr>
+<td><strong>Hypervisor</strong></td>
+<td>KVM/libvirt, VMware ESXi (govc), VirtualBox</td>
+</tr>
+<tr>
+<td><strong>Network Sim</strong></td>
+<td>INetSim, FakeNet-NG, Drop (none)</td>
+</tr>
+<tr>
+<td><strong>Guests</strong></td>
+<td>Windows 10/11, Ubuntu 22.04, Rocky 9 (unattended)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="err">┌─────────────────────────────────────────────────────────────────────────┐</span>
+<span class="err">│</span><span class="w">                         </span><span class="n">STAGING</span><span class="w"> </span><span class="n">HOST</span><span class="w"> </span><span class="p">(</span><span class="n">Online</span><span class="p">)</span><span class="w">                           </span><span class="err">│</span>
+<span class="err">├─────────────────────────────────────────────────────────────────────────┤</span>
+<span class="err">│</span><span class="w">  </span><span class="mf">1.</span><span class="w"> </span><span class="n">prepare</span><span class="w">      </span><span class="err">→</span><span class="w"> </span><span class="n">Baseline</span><span class="w"> </span><span class="n">snapshot</span><span class="w"> </span><span class="p">(</span><span class="n">packages</span><span class="p">,</span><span class="w"> </span><span class="n">users</span><span class="p">,</span><span class="w"> </span><span class="n">repos</span><span class="p">)</span><span class="w">          </span><span class="err">│</span>
+<span class="err">│</span><span class="w">  </span><span class="mf">2.</span><span class="w"> </span><span class="n">install</span><span class="o">-</span><span class="n">kvm</span><span class="w">  </span><span class="err">→</span><span class="w"> </span><span class="n">Hypervisor</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">kernel</span><span class="w"> </span><span class="n">modules</span><span class="w">                         </span><span class="err">│</span>
+<span class="err">│</span><span class="w">  </span><span class="mf">3.</span><span class="w"> </span><span class="n">install</span><span class="o">-</span><span class="n">cape</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="n">CAPE</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Python</span><span class="w"> </span><span class="n">venv</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">community</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">intel</span><span class="w"> </span><span class="n">sync</span><span class="w">         </span><span class="err">│</span>
+<span class="err">│</span><span class="w">  </span><span class="mf">4.</span><span class="w"> </span><span class="n">collect</span><span class="w">      </span><span class="err">→</span><span class="w"> </span><span class="n">Overlay</span><span class="w"> </span><span class="n">diff</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">wheels</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">guest</span><span class="w"> </span><span class="n">files</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">SBOM</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">intel</span><span class="w">  </span><span class="err">│</span>
+<span class="err">│</span><span class="w">                                                                         </span><span class="err">│</span>
+<span class="err">│</span><span class="w">  </span><span class="n">OUTPUT</span><span class="p">:</span><span class="w"> </span><span class="o">/</span><span class="n">srv</span><span class="o">/</span><span class="n">capev2</span><span class="o">-</span><span class="n">bundle</span><span class="o">.</span><span class="n">tar</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="o">.</span><span class="n">sha256</span><span class="w">                              </span><span class="err">│</span>
+<span class="err">└─────────────────────────────────────────────────────────────────────────┘</span>
+<span class="w">                                    </span><span class="err">│</span>
+<span class="w">                                    </span><span class="err">▼</span><span class="w">  </span><span class="p">(</span><span class="n">Secure</span><span class="w"> </span><span class="n">media</span><span class="w"> </span><span class="n">transfer</span><span class="p">)</span>
+<span class="err">┌─────────────────────────────────────────────────────────────────────────┐</span>
+<span class="err">│</span><span class="w">                         </span><span class="n">TARGET</span><span class="w"> </span><span class="n">HOST</span><span class="w"> </span><span class="p">(</span><span class="n">Air</span><span class="o">-</span><span class="n">Gapped</span><span class="p">)</span><span class="w">                        </span><span class="err">│</span>
+<span class="err">├─────────────────────────────────────────────────────────────────────────┤</span>
+<span class="err">│</span><span class="w">  </span><span class="mf">1.</span><span class="w"> </span><span class="n">preflight</span><span class="w">    </span><span class="err">→</span><span class="w"> </span><span class="n">Hardware</span><span class="o">/</span><span class="n">OS</span><span class="w"> </span><span class="n">validation</span><span class="w">                              </span><span class="err">│</span>
+<span class="err">│</span><span class="w">  </span><span class="mf">2.</span><span class="w"> </span><span class="n">host</span><span class="w">         </span><span class="err">→</span><span class="w"> </span><span class="n">Packages</span><span class="p">,</span><span class="w"> </span><span class="n">DB</span><span class="p">,</span><span class="w"> </span><span class="n">network</span><span class="p">,</span><span class="w"> </span><span class="n">netsim</span><span class="p">,</span><span class="w"> </span><span class="n">intel</span><span class="p">,</span><span class="w"> </span><span class="n">theme</span><span class="p">,</span><span class="w"> </span><span class="n">TUI</span><span class="w">    </span><span class="err">│</span>
+<span class="err">│</span><span class="w">  </span><span class="mf">3.</span><span class="w"> </span><span class="n">vm</span><span class="w">           </span><span class="err">→</span><span class="w"> </span><span class="n">Create</span><span class="w"> </span><span class="n">VMs</span><span class="p">,</span><span class="w"> </span><span class="n">attach</span><span class="w"> </span><span class="n">guest</span><span class="o">-</span><span class="n">tools</span><span class="w"> </span><span class="n">ISOs</span><span class="w">                 </span><span class="err">│</span>
+<span class="err">│</span><span class="w">  </span><span class="mf">4.</span><span class="w"> </span><span class="n">guest</span><span class="w"> </span><span class="n">prep</span><span class="w">   </span><span class="err">→</span><span class="w"> </span><span class="n">Unattended</span><span class="w"> </span><span class="n">install</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">agent</span><span class="w"> </span><span class="p">(</span><span class="n">auto</span><span class="w"> </span><span class="n">via</span><span class="w"> </span><span class="n">cloud</span><span class="o">-</span><span class="n">init</span><span class="p">)</span><span class="w">    </span><span class="err">│</span>
+<span class="err">│</span><span class="w">  </span><span class="mf">5.</span><span class="w"> </span><span class="n">snapshot</span><span class="w">     </span><span class="err">→</span><span class="w"> </span><span class="n">Clean</span><span class="w"> </span><span class="n">snapshot</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">analysis</span><span class="w">                         </span><span class="err">│</span>
+<span class="err">│</span><span class="w">  </span><span class="mf">6.</span><span class="w"> </span><span class="n">start</span><span class="w">        </span><span class="err">→</span><span class="w"> </span><span class="n">CAPE</span><span class="w"> </span><span class="n">services</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">TUI</span><span class="w"> </span><span class="n">dashboard</span><span class="w">                       </span><span class="err">│</span>
+<span class="err">└─────────────────────────────────────────────────────────────────────────┘</span>
+</code></pre></div>
+
+<hr />
+<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
+<h3 id="staging-host">Staging Host<a class="headerlink" href="#staging-host" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>OS</strong>: Same distro/version/arch as target (e.g., Ubuntu 22.04 x86_64)</li>
+<li><strong>Resources</strong>: 16GB+ RAM, 100GB+ disk, VT-x/AMD-V enabled</li>
+<li><strong>Network</strong>: Internet access (HTTPS to GitHub, PyPI, MISP, YARA, Sigma repos)</li>
+<li><strong>Software</strong>: <code>git</code>, <code>bash 4+</code>, <code>curl</code>, <code>sudo</code></li>
+</ul>
+<h3 id="target-host">Target Host<a class="headerlink" href="#target-host" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>OS</strong>: Identical to staging (same distro, version, arch)</li>
+<li><strong>Resources</strong>: 32GB+ RAM, 1TB+ NVMe, 16+ CPU cores, VT-x/AMD-V <strong>enabled in BIOS</strong></li>
+<li><strong>Network</strong>: <strong>Zero</strong> external connectivity (true air-gap)</li>
+<li><strong>Access</strong>: Local console or KVM/IPMI</li>
+</ul>
+<h3 id="media-transfer">Media Transfer<a class="headerlink" href="#media-transfer" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Encrypted USB drive, DVD, or secure data diode</li>
+<li>Transfer: <code>capev2-bundle.tar</code> + <code>capev2-bundle.tar.sha256</code></li>
+</ul>
+<hr />
+<h2 id="quick-start">Quick Start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="c1"># ────────────────── STAGING (Online) ──────────────────</span>
+<span class="c1"># 1. Interactive config</span>
+sudo<span class="w"> </span>./tools/wizard/setup-wizard.sh
+
+<span class="c1"># 2. Build bundle</span>
+sudo<span class="w"> </span>./stages/stage-online.sh<span class="w"> </span>-c<span class="w"> </span>config/capev2-airgap.conf<span class="w"> </span>prepare
+sudo<span class="w"> </span>./stages/stage-online.sh<span class="w"> </span>-c<span class="w"> </span>config/capev2-airgap.conf<span class="w"> </span>install-kvm
+<span class="c1"># REBOOT</span>
+sudo<span class="w"> </span>./stages/stage-online.sh<span class="w"> </span>-c<span class="w"> </span>config/capev2-airgap.conf<span class="w"> </span>install-cape
+<span class="c1"># REBOOT</span>
+sudo<span class="w"> </span>./stages/stage-online.sh<span class="w"> </span>-c<span class="w"> </span>config/capev2-airgap.conf<span class="w"> </span>collect
+
+<span class="c1"># 3. Version bundle</span>
+sudo<span class="w"> </span>./tools/bundle-manager/bundle-manager.sh<span class="w"> </span>add<span class="w"> </span>/srv/capev2-bundle.tar<span class="w"> </span>/srv/capev2-bundle.tar.sha256
+
+<span class="c1"># 4. Transfer bundle.tar + .sha256 to target via secure media</span>
+
+<span class="c1"># ────────────────── TARGET (Offline) ──────────────────</span>
+<span class="c1"># 1. Pre-flight</span>
+sudo<span class="w"> </span>./tools/preflight.sh
+
+<span class="c1"># 2. Unpack</span>
+sudo<span class="w"> </span>tar<span class="w"> </span>-xf<span class="w"> </span>capev2-bundle.tar<span class="w"> </span>-C<span class="w"> </span>/srv
+
+<span class="c1"># 3. Select bundle version</span>
+sudo<span class="w"> </span>./tools/bundle-manager/bundle-manager.sh<span class="w"> </span>use<span class="w"> </span>capev2-20241217-143000-abc123
+
+<span class="c1"># 4. Deploy</span>
+sudo<span class="w"> </span>./install-offline.sh<span class="w"> </span>-c<span class="w"> </span>config/capev2-airgap.conf<span class="w"> </span>host
+<span class="c1"># REBOOT</span>
+sudo<span class="w"> </span>./install-offline.sh<span class="w"> </span>-c<span class="w"> </span>config/capev2-airgap.conf<span class="w"> </span>vm
+
+<span class="c1"># 5. Guest prep (auto via VNC → cloud-init/Autounattend.xml)</span>
+
+<span class="c1"># 6. Snapshot &amp; start</span>
+sudo<span class="w"> </span>./install-offline.sh<span class="w"> </span>snapshot
+sudo<span class="w"> </span>./install-offline.sh<span class="w"> </span>start
+
+<span class="c1"># 7. Dashboard</span>
+cape-tui
+</code></pre></div>
+
+<hr />
+<h2 id="detailed-staging-online">Detailed Staging (Online)<a class="headerlink" href="#detailed-staging-online" title="Permanent link">&para;</a></h2>
+<h3 id="step-0-configuration">Step 0: Configuration<a class="headerlink" href="#step-0-configuration" title="Permanent link">&para;</a></h3>
+<p>Run the interactive wizard (recommended):</p>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>./tools/wizard/setup-wizard.sh
+</code></pre></div>
+
+<p>Or edit manually:</p>
+<div class="codehilite"><pre><span></span><code>vim<span class="w"> </span>config/capev2-airgap.conf
+</code></pre></div>
+
+<p><strong>Critical settings:</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="na">DISTRO</span><span class="o">=</span><span class="s">"ubuntu-22.04"</span><span class="w">        </span><span class="c1"># Must match target exactly</span>
+<span class="na">HYPERVISOR</span><span class="o">=</span><span class="s">"kvm"</span><span class="w">             </span><span class="c1"># kvm, esxi, virtualbox</span>
+<span class="na">NETSIM</span><span class="o">=</span><span class="s">"inetsim"</span><span class="w">             </span><span class="c1"># inetsim, fakenet, drop</span>
+<span class="na">CAPE_REF</span><span class="o">=</span><span class="s">"master"</span><span class="w">            </span><span class="c1"># Pin to specific commit for reproducibility</span>
+<span class="na">DB_PASSWORD</span><span class="o">=</span><span class="s">"Str0ng-P@ss"</span><span class="w">    </span><span class="c1"># CHANGE FROM DEFAULT</span>
+</code></pre></div>
+
+<p><strong>VM definitions (example):</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="nv">VMS</span><span class="o">=(</span>
+<span class="w">  </span><span class="s2">"win10   windows 192.168.30.101 /data/iso/Win10_22H2_English_x64.iso  4096 2 80 win10        x64 win10"</span>
+<span class="w">  </span><span class="s2">"ubuntu  linux   192.168.30.102 /data/iso/ubuntu-22.04.5-live-server-amd64.iso 2048 2 40 ubuntu22.04  x64 ubuntu"</span>
+<span class="w">  </span><span class="s2">"rocky   linux   192.168.30.103 /data/iso/Rocky-9.4-x86_64-dvd.iso    2048 2 40 rocky9       x64 rocky"</span>
+<span class="o">)</span>
+</code></pre></div>
+
+<h3 id="step-1-prepare">Step 1: Prepare<a class="headerlink" href="#step-1-prepare" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>./stages/stage-online.sh<span class="w"> </span>-c<span class="w"> </span>config/capev2-airgap.conf<span class="w"> </span>prepare
+</code></pre></div>
+
+<ul>
+<li>Snapshots package list, users, repos</li>
+<li>Configures local package cache</li>
+</ul>
+<h3 id="step-2-install-hypervisor">Step 2: Install Hypervisor<a class="headerlink" href="#step-2-install-hypervisor" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>./stages/stage-online.sh<span class="w"> </span>-c<span class="w"> </span>config/capev2-airgap.conf<span class="w"> </span>install-kvm
+</code></pre></div>
+
+<ul>
+<li>Installs <code>libvirtd</code>, <code>qemu-kvm</code>, <code>virt-install</code>, <code>inetsim</code></li>
+<li><strong>Requires reboot</strong> for kernel modules</li>
+</ul>
+<h3 id="step-3-install-cape">Step 3: Install CAPE<a class="headerlink" href="#step-3-install-cape" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>./stages/stage-online.sh<span class="w"> </span>-c<span class="w"> </span>config/capev2-airgap.conf<span class="w"> </span>install-cape
+</code></pre></div>
+
+<ul>
+<li>Runs <code>cape2.sh base</code> (core install)</li>
+<li>Creates Python venv, installs dependencies via poetry/uv</li>
+<li>Downloads community signatures, YARA rules, Suricata rules</li>
+<li>Syncs threat intel (MISP/YARA/Sigma) if configured</li>
+<li><strong>Requires reboot</strong> for systemd services</li>
+</ul>
+<h3 id="step-4-collect-bundle">Step 4: Collect Bundle<a class="headerlink" href="#step-4-collect-bundle" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>./stages/stage-online.sh<span class="w"> </span>-c<span class="w"> </span>config/capev2-airgap.conf<span class="w"> </span>collect
+</code></pre></div>
+
+<ul>
+<li>Computes filesystem overlay (changes since prepare)</li>
+<li>Builds Python wheelhouse</li>
+<li>Packages guest tools (Windows Python, Linux debs/rpms)</li>
+<li>Generates SBOM (<code>meta/sbom.json</code>)</li>
+<li>Creates <code>SHA256SUMS</code> and final <code>capev2-bundle.tar</code></li>
+</ul>
+<h3 id="step-5-version-verify">Step 5: Version &amp; Verify<a class="headerlink" href="#step-5-version-verify" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Store with metadata</span>
+sudo<span class="w"> </span>./tools/bundle-manager/bundle-manager.sh<span class="w"> </span>add<span class="w"> </span>/srv/capev2-bundle.tar<span class="w"> </span>/srv/capev2-bundle.tar.sha256
+
+<span class="c1"># Verify</span>
+sudo<span class="w"> </span>./tools/bundle-manager/bundle-manager.sh<span class="w"> </span>verify
+</code></pre></div>
+
+<hr />
+<h2 id="detailed-deployment-offline">Detailed Deployment (Offline)<a class="headerlink" href="#detailed-deployment-offline" title="Permanent link">&para;</a></h2>
+<h3 id="step-1-pre-flight-validation">Step 1: Pre-Flight Validation<a class="headerlink" href="#step-1-pre-flight-validation" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>./tools/preflight.sh
+</code></pre></div>
+
+<p>Checks:
+- CPU virtualization (VMX/SVM)
+- Kernel modules (kvm, kvm_intel/amd)
+- RAM (≥16GB), Disk (≥200GB free in <code>/var/lib/libvirt/images</code>)
+- OS compatibility
+- Required tools</p>
+<h3 id="step-2-unpack-bundle">Step 2: Unpack Bundle<a class="headerlink" href="#step-2-unpack-bundle" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>tar<span class="w"> </span>-xf<span class="w"> </span>capev2-bundle.tar<span class="w"> </span>-C<span class="w"> </span>/srv
+</code></pre></div>
+
+<p>Creates <code>/srv/capev2-bundle/</code> with:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">capev2</span><span class="o">-</span><span class="n">bundle</span><span class="o">/</span>
+<span class="err">├──</span><span class="w"> </span><span class="n">packages</span><span class="o">/</span><span class="w">        </span><span class="c1"># .deb/.rpm files</span>
+<span class="err">├──</span><span class="w"> </span><span class="n">overlay</span><span class="o">/</span><span class="w">         </span><span class="c1"># Filesystem diff (etc/, usr/, opt/, var/)</span>
+<span class="err">├──</span><span class="w"> </span><span class="n">wheels</span><span class="o">/</span><span class="w">          </span><span class="c1"># Python wheels</span>
+<span class="err">├──</span><span class="w"> </span><span class="n">guest</span><span class="o">/</span><span class="w">           </span><span class="c1"># Guest tools ISOs</span>
+<span class="err">├──</span><span class="w"> </span><span class="n">intel</span><span class="o">/</span><span class="w">           </span><span class="c1"># MISP/YARA/Sigma data</span>
+<span class="err">├──</span><span class="w"> </span><span class="n">meta</span><span class="o">/</span><span class="w">            </span><span class="c1"># Manifest, SBOM, distro, hypervisor info</span>
+<span class="err">└──</span><span class="w"> </span><span class="n">SHA256SUMS</span>
+</code></pre></div>
+
+<h3 id="step-3-select-bundle-version">Step 3: Select Bundle Version<a class="headerlink" href="#step-3-select-bundle-version" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># List available</span>
+./tools/bundle-manager/bundle-manager.sh<span class="w"> </span>list
+
+<span class="c1"># Set current</span>
+sudo<span class="w"> </span>./tools/bundle-manager/bundle-manager.sh<span class="w"> </span>use<span class="w"> </span>capev2-20241217-143000-abc123
+</code></pre></div>
+
+<p>Creates symlink: <code>/srv/capev2-bundle → /srv/capev2-bundles/capev2-...</code></p>
+<h3 id="step-4-host-deployment">Step 4: Host Deployment<a class="headerlink" href="#step-4-host-deployment" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>./install-offline.sh<span class="w"> </span>-c<span class="w"> </span>config/capev2-airgap.conf<span class="w"> </span>host
+</code></pre></div>
+
+<p>Runs:
+1. <code>verify</code> — checksum validation
+2. <code>packages</code> — install .deb/.rpm from bundle
+3. <code>accounts</code> — create <code>cape</code> user, groups
+4. <code>overlay</code> — apply filesystem overlay
+5. <code>cape</code> — deploy CAPE code to <code>/opt/CAPEv2</code>
+6. <code>python</code> — create venv, install wheels
+7. <code>system</code> — systemd services, logrotate, cron
+8. <code>database</code> — PostgreSQL + MongoDB init
+9. <code>configure</code> — CAPE config (cape.conf, modules)
+10. <code>network</code> — libvirt network <code>hostonly</code> (isolated bridge)
+11. <code>netsim</code> — INetSim/FakeNet service
+12. <code>intel</code> — deploy MISP/YARA/Sigma to <code>/opt/CAPEv2/data/intel/</code>
+13. <code>theme</code> — install CAPE GUI theme
+14. <code>tui</code> — install <code>cape-tui</code> dashboard</p>
+<p><strong>Reboot required</strong> after host phase.</p>
+<h3 id="step-5-vm-deployment">Step 5: VM Deployment<a class="headerlink" href="#step-5-vm-deployment" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>./install-offline.sh<span class="w"> </span>-c<span class="w"> </span>config/capev2-airgap.conf<span class="w"> </span>vm
+</code></pre></div>
+
+<p>For each VM in <code>VMS</code>:
+1. Creates qcow2 disk
+2. Builds guest-tools ISO (network config, prep scripts)
+3. Runs <code>virt-install</code> with:
+   - Anti-VM hardening (SMBIOS spoofing, CPUID masking)
+   - Attached guest-tools ISO
+   - Isolated network (<code>hostonly</code> bridge)
+4. <strong>Windows</strong>: Boots with <code>Autounattend.xml</code> → fully unattended
+5. <strong>Linux</strong>: Boots with cloud-init <code>user-data</code> → fully unattended</p>
+<h3 id="step-6-guest-preparation-automatic">Step 6: Guest Preparation (Automatic)<a class="headerlink" href="#step-6-guest-preparation-automatic" title="Permanent link">&para;</a></h3>
+<p><strong>Windows</strong> (via <code>Autounattend.xml</code>):
+- Partitions disk, creates <code>cape</code> user (admin)
+- Enables WinRM, PowerShell execution policy
+- On first logon: runs <code>prep-64bit.ps1</code> from guest-tools CD
+- Installs CAPE agent, Python, Pillow, configures network</p>
+<p><strong>Linux</strong> (via cloud-init):
+- Creates <code>cape</code> user, SSH access
+- Installs <code>python3</code>, <code>curl</code>, <code>strace</code>
+- Runs <code>prep-generic.sh</code> from guest-tools CD
+- Installs CAPE agent, configures network</p>
+<blockquote>
+<p>Connect via VNC (ports 5900+) to monitor progress. No interaction needed.</p>
+</blockquote>
+<h3 id="step-7-snapshot-clean-state">Step 7: Snapshot Clean State<a class="headerlink" href="#step-7-snapshot-clean-state" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>./install-offline.sh<span class="w"> </span>snapshot
+</code></pre></div>
+
+<p>Creates libvirt snapshot named <code>clean</code> for each VM.</p>
+<h3 id="step-8-start-analysis-services">Step 8: Start Analysis Services<a class="headerlink" href="#step-8-start-analysis-services" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>./install-offline.sh<span class="w"> </span>start
+</code></pre></div>
+
+<p>Starts: <code>cape</code>, <code>cape-web</code>, <code>cape-rooter</code>, <code>cape-processor</code>, <code>inetsim-cape</code></p>
+<hr />
+<h2 id="guest-vm-preparation">Guest VM Preparation<a class="headerlink" href="#guest-vm-preparation" title="Permanent link">&para;</a></h2>
+<h3 id="windows-autounattendxml">Windows (Autounattend.xml)<a class="headerlink" href="#windows-autounattendxml" title="Permanent link">&para;</a></h3>
+<p>Location: <code>guest-prep/unattended/windows/Autounattend.xml</code></p>
+<p>Features:
+- Unattended disk partitioning
+- Local admin <code>cape</code> / <code>Password123!</code> (change in production)
+- Timezone: UTC
+- Auto-logon + first-logon commands
+- Runs <code>prep-64bit.ps1</code> from <code>CAPEGUEST</code> labeled CD</p>
+<p>Customize: Edit the XML, re-run staging <code>collect</code>.</p>
+<h3 id="linux-cloud-init">Linux (cloud-init)<a class="headerlink" href="#linux-cloud-init" title="Permanent link">&para;</a></h3>
+<p>Location: <code>guest-prep/unattended/linux/user-data.yaml</code></p>
+<p>Features:
+- Autoinstall (Ubuntu) / cloud-init generic
+- User <code>cape</code> with known password hash
+- SSH enabled, password auth allowed
+- Late-command runs <code>prep-generic.sh</code> from <code>CAPEGUEST</code> CD</p>
+<h3 id="manual-guest-prep-if-unattended-fails">Manual Guest Prep (if unattended fails)<a class="headerlink" href="#manual-guest-prep-if-unattended-fails" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Connect VNC to VM</li>
+<li>Mount guest-tools ISO (appears as <code>CAPEGUEST</code> drive)</li>
+<li><strong>Windows</strong>: Run PowerShell as admin → <code>.\prep-64bit.ps1 -AutoLogonPassword 'Password123!'</code></li>
+<li><strong>Linux</strong>: <code>sudo bash /media/cape/CAPEGUEST/prep-generic.sh</code></li>
+<li>Reboot VM, verify agent connects to <code>192.168.30.1:8000</code></li>
+</ol>
+<hr />
+<h2 id="operations-maintenance">Operations &amp; Maintenance<a class="headerlink" href="#operations-maintenance" title="Permanent link">&para;</a></h2>
+<h3 id="daily-operations">Daily Operations<a class="headerlink" href="#daily-operations" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Check status</td>
+<td><code>sudo ./install-offline.sh status</code></td>
+</tr>
+<tr>
+<td>View dashboard</td>
+<td><code>cape-tui</code></td>
+</tr>
+<tr>
+<td>Submit sample</td>
+<td><code>curl -F "file=@sample.exe" http://&lt;host&gt;:8000/api/tasks/create/file/</code></td>
+</tr>
+<tr>
+<td>View reports</td>
+<td>CAPE web UI: <code>http://&lt;host&gt;:8000</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="updating-cape-code-only">Updating CAPE (Code Only)<a class="headerlink" href="#updating-cape-code-only" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># On staging: update CAPE_REF, re-run install-cape + collect</span>
+<span class="c1"># On target: deploy new bundle, then:</span>
+sudo<span class="w"> </span>./install-offline.sh<span class="w"> </span>-c<span class="w"> </span>config/capev2-airgap.conf<span class="w"> </span>cape
+sudo<span class="w"> </span>./install-offline.sh<span class="w"> </span>-c<span class="w"> </span>config/capev2-airgap.conf<span class="w"> </span>python
+sudo<span class="w"> </span>./install-offline.sh<span class="w"> </span>-c<span class="w"> </span>config/capev2-airgap.conf<span class="w"> </span>configure
+sudo<span class="w"> </span>./install-offline.sh<span class="w"> </span>start
+</code></pre></div>
+
+<h3 id="updating-threat-intel">Updating Threat Intel<a class="headerlink" href="#updating-threat-intel" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># On staging (online):</span>
+./intel/intel-driver.sh<span class="w"> </span>intel_sync_all
+./stages/stage-online.sh<span class="w"> </span>-c<span class="w"> </span>config/capev2-airgap.conf<span class="w"> </span>collect
+
+<span class="c1"># Transfer new bundle to target</span>
+<span class="c1"># On target:</span>
+sudo<span class="w"> </span>./tools/bundle-manager/bundle-manager.sh<span class="w"> </span>add<span class="w"> </span>/srv/capev2-bundle.tar<span class="w"> </span>/srv/capev2-bundle.tar.sha256
+sudo<span class="w"> </span>./tools/bundle-manager/bundle-manager.sh<span class="w"> </span>use<span class="w"> </span>&lt;new-version&gt;
+sudo<span class="w"> </span>./intel/intel-driver.sh<span class="w"> </span>intel_install_all
+</code></pre></div>
+
+<h3 id="guest-snapshot-rotation">Guest Snapshot Rotation<a class="headerlink" href="#guest-snapshot-rotation" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># After N analyses, refresh guest to clean state:</span>
+sudo<span class="w"> </span>./install-offline.sh<span class="w"> </span>vm<span class="w"> </span>win10<span class="w">    </span><span class="c1"># Recreate single VM</span>
+sudo<span class="w"> </span>./install-offline.sh<span class="w"> </span>snapshot<span class="w">    </span><span class="c1"># Re-snapshot all</span>
+</code></pre></div>
+
+<hr />
+<h2 id="threat-intelligence">Threat Intelligence<a class="headerlink" href="#threat-intelligence" title="Permanent link">&para;</a></h2>
+<h3 id="misp-iocs">MISP (IOCs)<a class="headerlink" href="#misp-iocs" title="Permanent link">&para;</a></h3>
+<p><strong>Config:</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="na">MISP_URL</span><span class="o">=</span><span class="s">"https://misp.your-org.com"</span>
+<span class="na">MISP_API_KEY</span><span class="o">=</span><span class="s">"your-api-key"</span>
+<span class="na">MISP_VERIFY_SSL</span><span class="o">=</span><span class="s">"true"</span>
+</code></pre></div>
+
+<p><strong>Sync (staging):</strong></p>
+<div class="codehilite"><pre><span></span><code>./intel/misp/misp-intel.sh<span class="w"> </span>misp_sync
+</code></pre></div>
+
+<p>Fetches events from last 30 days → <code>intel/misp/attributes.json</code></p>
+<p><strong>Deploy (target):</strong></p>
+<div class="codehilite"><pre><span></span><code>./intel/misp/misp-intel.sh<span class="w"> </span>misp_import
+</code></pre></div>
+
+<p>Places IOCs at <code>/opt/CAPEv2/data/iocs/misp/misp_attributes.json</code></p>
+<h3 id="yara-rules">YARA Rules<a class="headerlink" href="#yara-rules" title="Permanent link">&para;</a></h3>
+<p><strong>Sync:</strong></p>
+<div class="codehilite"><pre><span></span><code>./intel/yara/yara-manager.sh<span class="w"> </span>yara_sync
+</code></pre></div>
+
+<p>Clones <code>Yara-Rules/rules</code> → compiles to <code>intel/yara/rules-compiled.yar</code></p>
+<p><strong>Deploy:</strong></p>
+<div class="codehilite"><pre><span></span><code>./intel/yara/yara-manager.sh<span class="w"> </span>yara_install
+</code></pre></div>
+
+<p>Deploys to <code>/opt/CAPEv2/data/yara/</code></p>
+<p><strong>Manual scan:</strong></p>
+<div class="codehilite"><pre><span></span><code>yara<span class="w"> </span>-r<span class="w"> </span>/opt/CAPEv2/data/yara/<span class="w"> </span>/path/to/sample
+</code></pre></div>
+
+<h3 id="sigma-rules">Sigma Rules<a class="headerlink" href="#sigma-rules" title="Permanent link">&para;</a></h3>
+<p><strong>Sync + convert:</strong></p>
+<div class="codehilite"><pre><span></span><code>./intel/sigma/sigma-manager.sh<span class="w"> </span>sigma_sync
+./intel/sigma/sigma-manager.sh<span class="w"> </span>sigma_to_yara
+</code></pre></div>
+
+<p>Converts <code>.yml</code> → heuristic YARA patterns (review required!)</p>
+<p><strong>Deploy:</strong></p>
+<div class="codehilite"><pre><span></span><code>./intel/sigma/sigma-manager.sh<span class="w"> </span>sigma_install
+</code></pre></div>
+
+<p>Raw rules at <code>/opt/CAPEv2/data/sigma/</code></p>
+<hr />
+<h2 id="gui-tui">GUI &amp; TUI<a class="headerlink" href="#gui-tui" title="Permanent link">&para;</a></h2>
+<h3 id="cape-web-ui-theme">CAPE Web UI Theme<a class="headerlink" href="#cape-web-ui-theme" title="Permanent link">&para;</a></h3>
+<p>Custom theme at <code>gui/themes/default/cape-theme.css</code>:
+- Indigo/orange branding
+- Air-gap banner support
+- Status badge colors</p>
+<p><strong>Install:</strong></p>
+<div class="codehilite"><pre><span></span><code>./gui/theme-install.sh<span class="w"> </span>install_theme
+</code></pre></div>
+
+<p><strong>Air-gap banner</strong> (add to CAPE template):</p>
+<div class="codehilite"><pre><span></span><code><span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"airgap-banner"</span><span class="p">&gt;</span>AIR-GAPPED ENVIRONMENT — NO EXTERNAL NETWORK ACCESS<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</code></pre></div>
+
+<h3 id="tui-dashboard-cape-tui">TUI Dashboard (<code>cape-tui</code>)<a class="headerlink" href="#tui-dashboard-cape-tui" title="Permanent link">&para;</a></h3>
+<p>Real-time terminal dashboard on target host:</p>
+<div class="codehilite"><pre><span></span><code>cape-tui
+</code></pre></div>
+
+<p>Tabs:
+- <strong>Overview</strong> — CPU/RAM/Disk/Load + host info
+- <strong>Services</strong> — systemd status (green/red)
+- <strong>VMs</strong> — virsh list with state, IP, actions
+- <strong>Tasks</strong> — CAPE analysis queue
+- <strong>Intel</strong> — MISP/YARA/Sigma freshness
+- <strong>Bundle</strong> — version list, rollback, verify</p>
+<p>Keys: <code>r</code>=refresh, <code>q</code>=quit, <code>b</code>=bundle, <code>v</code>=VMs</p>
+<hr />
+<h2 id="bundle-management">Bundle Management<a class="headerlink" href="#bundle-management" title="Permanent link">&para;</a></h2>
+<h3 id="commands">Commands<a class="headerlink" href="#commands" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Initialize store</span>
+./tools/bundle-manager/bundle-manager.sh<span class="w"> </span>init
+
+<span class="c1"># Add new bundle (after staging collect)</span>
+./tools/bundle-manager/bundle-manager.sh<span class="w"> </span>add<span class="w"> </span>/srv/capev2-bundle.tar<span class="w"> </span>/srv/capev2-bundle.tar.sha256
+
+<span class="c1"># List all versions</span>
+./tools/bundle-manager/bundle-manager.sh<span class="w"> </span>list
+
+<span class="c1"># Set current (symlink)</span>
+./tools/bundle-manager/bundle-manager.sh<span class="w"> </span>use<span class="w"> </span>capev2-20241217-143000-abc123
+
+<span class="c1"># Verify integrity</span>
+./tools/bundle-manager/bundle-manager.sh<span class="w"> </span>verify
+
+<span class="c1"># Rollback to previous deployed</span>
+./tools/bundle-manager/bundle-manager.sh<span class="w"> </span>rollback
+
+<span class="c1"># Prune old (keep 5 latest)</span>
+./tools/bundle-manager/bundle-manager.sh<span class="w"> </span>prune<span class="w"> </span><span class="m">5</span>
+
+<span class="c1"># Show metadata</span>
+./tools/bundle-manager/bundle-manager.sh<span class="w"> </span>show
+</code></pre></div>
+
+<h3 id="bundle-metadata-stored-in-srvcapev2-bundlesmetaversionjson">Bundle Metadata (stored in <code>/srv/capev2-bundles/.meta/&lt;version&gt;.json</code>)<a class="headerlink" href="#bundle-metadata-stored-in-srvcapev2-bundlesmetaversionjson" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"capev2-20241217-143000-abc123"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"created"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2024-12-17T14:30:00Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"git_ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"abc123"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"size_bytes"</span><span class="p">:</span><span class="w"> </span><span class="mi">4294967296</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"abcdef..."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"distro"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ubuntu-22.04"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"hypervisor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"kvm"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"netsim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inetsim"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"cape_ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"master"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"deployed"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"deployed_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2024-12-18T10:00:00Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"deployed_host"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cape-target-01"</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<hr />
+<h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
+<h3 id="common-issues">Common Issues<a class="headerlink" href="#common-issues" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>virt-install</code> fails</td>
+<td>VT-x disabled in BIOS</td>
+<td>Enable virtualization in BIOS</td>
+</tr>
+<tr>
+<td>VM no network</td>
+<td><code>hostonly</code> network down</td>
+<td><code>virsh net-start hostonly</code></td>
+</tr>
+<tr>
+<td>CAPE web not loading</td>
+<td>Service not started</td>
+<td><code>systemctl start cape-web</code></td>
+</tr>
+<tr>
+<td>Guest agent not connecting</td>
+<td>Wrong IP/gateway</td>
+<td>Verify VM IP matches config, gateway=192.168.30.1</td>
+</tr>
+<tr>
+<td>Intel stale</td>
+<td>Not synced recently</td>
+<td>Re-run staging <code>intel_sync_all</code></td>
+</tr>
+<tr>
+<td>Disk full</td>
+<td>Old bundles</td>
+<td><code>bundle-manager prune 3</code></td>
+</tr>
+<tr>
+<td>GPG verify fails</td>
+<td>Key not imported</td>
+<td><code>gpg --import public.key</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="diagnostic-collection">Diagnostic Collection<a class="headerlink" href="#diagnostic-collection" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>./tools/diagnostics.sh
+</code></pre></div>
+
+<p>Creates <code>/tmp/cape-diag-YYYYMMDD-HHMMSS.tar.gz</code> with:
+- System info, services, logs
+- Network config, iptables, virsh dump
+- Redacted CAPE configs
+- VM states</p>
+<h3 id="log-locations">Log Locations<a class="headerlink" href="#log-locations" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># CAPE services</span>
+journalctl<span class="w"> </span>-u<span class="w"> </span>cape<span class="w"> </span>-u<span class="w"> </span>cape-web<span class="w"> </span>-u<span class="w"> </span>cape-rooter<span class="w"> </span>-u<span class="w"> </span>cape-processor<span class="w"> </span>-f
+
+<span class="c1"># Hypervisor</span>
+journalctl<span class="w"> </span>-u<span class="w"> </span>libvirtd<span class="w"> </span>-f
+
+<span class="c1"># Network sim</span>
+journalctl<span class="w"> </span>-u<span class="w"> </span>inetsim-cape<span class="w"> </span>-f
+
+<span class="c1"># Database</span>
+journalctl<span class="w"> </span>-u<span class="w"> </span>postgresql<span class="w"> </span>-u<span class="w"> </span>mongod<span class="w"> </span>-f
+</code></pre></div>
+
+<h3 id="emergency-rollback">Emergency Rollback<a class="headerlink" href="#emergency-rollback" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># If new bundle breaks things:</span>
+sudo<span class="w"> </span>./tools/bundle-manager/bundle-manager.sh<span class="w"> </span>rollback
+sudo<span class="w"> </span>reboot
+<span class="c1"># Restores previous working bundle automatically</span>
+</code></pre></div>
+
+<hr />
+<h2 id="advanced-topics">Advanced Topics<a class="headerlink" href="#advanced-topics" title="Permanent link">&para;</a></h2>
+<h3 id="custom-driver-development">Custom Driver Development<a class="headerlink" href="#custom-driver-development" title="Permanent link">&para;</a></h3>
+<p>See <a href="EXTENDING.md">EXTENDING.md</a> for:
+- Adding new distro driver
+- Adding new hypervisor driver
+- Adding new netsim driver
+- Adding new database driver</p>
+<h3 id="cicd-pipeline">CI/CD Pipeline<a class="headerlink" href="#cicd-pipeline" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Workflow</strong>: <code>.github/workflows/ci.yml</code></li>
+<li><strong>Matrix</strong>: <code>ci/matrix.yaml</code></li>
+<li><strong>Triggers</strong>: Push, schedule (weekly), manual dispatch</li>
+<li><strong>Artifacts</strong>: Bundles (30 days), Diagnostics (7 days)</li>
+<li><strong>Release</strong>: Auto-creates GitHub Release with bundles</li>
+</ul>
+<h3 id="github-pages-documentation">GitHub Pages Documentation<a class="headerlink" href="#github-pages-documentation" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Config</strong>: <code>mkdocs.yml</code></li>
+<li><strong>Workflow</strong>: <code>.github/workflows/docs.yml</code></li>
+<li><strong>URL</strong>: <code>https://dramitsinghindia.github.io/sandbox/</code></li>
+<li><strong>Auto-deploys</strong> on push to <code>docs/</code> or <code>mkdocs.yml</code></li>
+</ul>
+<h3 id="gpg-bundle-signing">GPG Bundle Signing<a class="headerlink" href="#gpg-bundle-signing" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># On staging (requires GPG key):</span>
+gpg<span class="w"> </span>--batch<span class="w"> </span>--yes<span class="w"> </span>--local-user<span class="w"> </span>&lt;KEY_ID&gt;<span class="w"> </span>--detach-sign<span class="w"> </span>--armor<span class="w"> </span>/srv/capev2-bundle/SHA256SUMS
+
+<span class="c1"># On target:</span>
+gpg<span class="w"> </span>--verify<span class="w"> </span>/srv/capev2-bundle/SHA256SUMS.asc<span class="w"> </span>/srv/capev2-bundle/SHA256SUMS
+</code></pre></div>
+
+<h3 id="sbom-software-bill-of-materials">SBOM (Software Bill of Materials)<a class="headerlink" href="#sbom-software-bill-of-materials" title="Permanent link">&para;</a></h3>
+<p>Generated at <code>meta/sbom.json</code> during collect (CycloneDX format).</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># View</span>
+jq<span class="w"> </span>.<span class="w"> </span>/srv/capev2-bundle/meta/sbom.json
+</code></pre></div>
+
+<hr />
+<h2 id="reference">Reference<a class="headerlink" href="#reference" title="Permanent link">&para;</a></h2>
+<h3 id="key-paths">Key Paths<a class="headerlink" href="#key-paths" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Config</td>
+<td><code>config/capev2-airgap.conf</code></td>
+</tr>
+<tr>
+<td>Bundle store</td>
+<td><code>/srv/capev2-bundles/</code></td>
+</tr>
+<tr>
+<td>Current bundle</td>
+<td><code>/srv/capev2-bundle</code> (symlink)</td>
+</tr>
+<tr>
+<td>CAPE install</td>
+<td><code>/opt/CAPEv2/</code></td>
+</tr>
+<tr>
+<td>Intel</td>
+<td><code>/opt/CAPEv2/data/intel/</code></td>
+</tr>
+<tr>
+<td>YARA rules</td>
+<td><code>/opt/CAPEv2/data/yara/</code></td>
+</tr>
+<tr>
+<td>VM disks</td>
+<td><code>/var/lib/libvirt/images/</code></td>
+</tr>
+<tr>
+<td>Guest tools ISOs</td>
+<td><code>/var/lib/libvirt/images/*-guest-tools.iso</code></td>
+</tr>
+<tr>
+<td>Logs</td>
+<td><code>journalctl -u cape -u cape-web -u libvirtd</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="useful-commands">Useful Commands<a class="headerlink" href="#useful-commands" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Status</span>
+sudo<span class="w"> </span>./install-offline.sh<span class="w"> </span>status
+
+<span class="c1"># TUI</span>
+cape-tui
+
+<span class="c1"># Bundle list</span>
+./tools/bundle-manager/bundle-manager.sh<span class="w"> </span>list
+
+<span class="c1"># Intel freshness</span>
+ls<span class="w"> </span>-la<span class="w"> </span>/opt/CAPEv2/data/intel/
+
+<span class="c1"># Manual YARA scan</span>
+yara<span class="w"> </span>-r<span class="w"> </span>/opt/CAPEv2/data/yara/<span class="w"> </span>/path/to/sample
+
+<span class="c1"># Diagnostics</span>
+sudo<span class="w"> </span>./tools/diagnostics.sh
+</code></pre></div>
+
+<h3 id="documentation-index">Documentation Index<a class="headerlink" href="#documentation-index" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Guide</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quick Start</td>
+<td><code>QUICKSTART.md</code></td>
+</tr>
+<tr>
+<td>Architecture</td>
+<td><code>ARCHITECTURE.md</code></td>
+</tr>
+<tr>
+<td>Operations</td>
+<td><code>OPERATIONS.md</code></td>
+</tr>
+<tr>
+<td>Hardening</td>
+<td><code>HARDENING.md</code></td>
+</tr>
+<tr>
+<td>Advanced Orchestration</td>
+<td><code>ADVANCED_ORCHESTRATION.md</code></td>
+</tr>
+<tr>
+<td>Threat Intelligence</td>
+<td><code>THREAT_INTEL.md</code></td>
+</tr>
+<tr>
+<td>GUI Customization</td>
+<td><code>GUI_CUSTOMIZATION.md</code></td>
+</tr>
+<tr>
+<td>Testing</td>
+<td><code>TESTING.md</code></td>
+</tr>
+<tr>
+<td>This Guide</td>
+<td><code>USER_GUIDE.md</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="support">Support<a class="headerlink" href="#support" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Issues</strong>: https://github.com/dramitsinghindia/sandbox/issues</li>
+<li><strong>Discussions</strong>: https://github.com/dramitsinghindia/sandbox/discussions</li>
+<li><strong>Security</strong>: See <code>SECURITY.md</code> for responsible disclosure</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
