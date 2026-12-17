@@ -1,0 +1,133 @@
+# =============================================================================
+# Guest OS Matrix - Maps guest OS to preparation script and libvirt os-variant
+# Used by install-offline.sh to select the right prep script per VM
+# =============================================================================
+
+guests:
+  # Windows guests
+  - name: "win10"
+    platform: "windows"
+    os_variants:
+      kvm: "win10"
+      esxi: "windows9_64Guest"
+      virtualbox: "Windows10_64"
+    prep_script: "prep.ps1"           # 32-bit Python (legacy)
+    prep_script_64bit: "prep-64bit.ps1"  # 64-bit Python (CAPE v2.5+)
+    agent_arch: "32bit"               # or "64bit"
+    iso_pattern: "Win10_*_English_x64.iso"
+
+  - name: "win11"
+    platform: "windows"
+    os_variants:
+      kvm: "win11"
+      esxi: "windows10_64Guest"
+      virtualbox: "Windows11_64"
+    prep_script: "prep-64bit.ps1"
+    prep_script_64bit: "prep-64bit.ps1"
+    agent_arch: "64bit"
+    iso_pattern: "Win11_*_English_x64.iso"
+
+  - name: "win2019"
+    platform: "windows"
+    os_variants:
+      kvm: "win2k19"
+      esxi: "windows9Server_64Guest"
+      virtualbox: "Windows2019_64"
+    prep_script: "prep-64bit.ps1"
+    agent_arch: "64bit"
+    iso_pattern: "WinServer_*_2019_x64.iso"
+
+  - name: "win2022"
+    platform: "windows"
+    os_variants:
+      kvm: "win2k22"
+      esxi: "windows10Server_64Guest"
+      virtualbox: "Windows2022_64"
+    prep_script: "prep-64bit.ps1"
+    agent_arch: "64bit"
+    iso_pattern: "WinServer_*_2022_x64.iso"
+
+  # Linux guests (Debian family)
+  - name: "ubuntu2204"
+    platform: "linux"
+    family: "debian"
+    os_variants:
+      kvm: "ubuntu22.04"
+      esxi: "ubuntu64Guest"
+      virtualbox: "Ubuntu_64"
+    prep_script: "prep-generic.sh"
+    iso_pattern: "ubuntu-22.04*live-server-amd64.iso"
+    packages: "strace"
+
+  - name: "ubuntu2404"
+    platform: "linux"
+    family: "debian"
+    os_variants:
+      kvm: "ubuntu24.04"
+      esxi: "ubuntu64Guest"
+      virtualbox: "Ubuntu_64"
+    prep_script: "prep-generic.sh"
+    iso_pattern: "ubuntu-24.04*live-server-amd64.iso"
+    packages: "strace"
+
+  - name: "debian12"
+    platform: "linux"
+    family: "debian"
+    os_variants:
+      kvm: "debian12"
+      esxi: "debian11_64Guest"
+      virtualbox: "Debian_64"
+    prep_script: "prep-generic.sh"
+    iso_pattern: "debian-12*amd64-DVD-1.iso"
+    packages: "strace"
+
+  # Linux guests (RHEL family)
+  - name: "rocky9"
+    platform: "linux"
+    family: "rhel"
+    os_variants:
+      kvm: "rocky9"
+      esxi: "rhel8_64Guest"
+      virtualbox: "RedHat_64"
+    prep_script: "prep-generic.sh"
+    iso_pattern: "Rocky-9*x86_64-dvd.iso"
+    packages: "strace"
+
+  - name: "alma9"
+    platform: "linux"
+    family: "rhel"
+    os_variants:
+      kvm: "alma9"
+      esxi: "rhel8_64Guest"
+      virtualbox: "RedHat_64"
+    prep_script: "prep-generic.sh"
+    iso_pattern: "AlmaLinux-9*x86_64-dvd.iso"
+    packages: "strace"
+
+  - name: "rhel9"
+    platform: "linux"
+    family: "rhel"
+    os_variants:
+      kvm: "rhel9"
+      esxi: "rhel8_64Guest"
+      virtualbox: "RedHat_64"
+    prep_script: "prep-generic.sh"
+    iso_pattern: "RHEL-9*x86_64-dvd.iso"
+    packages: "strace"
+
+  - name: "fedora39"
+    platform: "linux"
+    family: "rhel"
+    os_variants:
+      kvm: "fedora39"
+      esxi: "fedora64Guest"
+      virtualbox: "Fedora_64"
+    prep_script: "prep-generic.sh"
+    iso_pattern: "Fedora-Server-39*x86_64-dvd.iso"
+    packages: "strace"
+
+# Default agent port
+agent_port: 8000
+
+# Snapshot name for all VMs
+snapshot_name: "clean"

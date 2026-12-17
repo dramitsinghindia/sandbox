@@ -1,0 +1,144 @@
+# =============================================================================
+# CI/CD Matrix Configuration
+# Defines the test matrix for automated builds across distros, hypervisors, and guest sets
+# =============================================================================
+
+# Build matrix: each combination produces a separate bundle
+matrix:
+  include:
+    # Ubuntu 22.04 + KVM (baseline)
+    - distro: "ubuntu-22.04"
+      hypervisor: "kvm"
+      netsim: "inetsim"
+      guests: ["win10", "ubuntu2204", "rocky9"]
+      labels: ["baseline", "ubuntu", "kvm"]
+
+    # Ubuntu 24.04 + KVM
+    - distro: "ubuntu-24.04"
+      hypervisor: "kvm"
+      netsim: "inetsim"
+      guests: ["win11", "ubuntu2404", "rocky9"]
+      labels: ["ubuntu", "kvm", "modern"]
+
+    # Debian 12 + KVM
+    - distro: "debian-12"
+      hypervisor: "kvm"
+      netsim: "inetsim"
+      guests: ["win10", "debian12", "rocky9"]
+      labels: ["debian", "kvm"]
+
+    # Rocky 9 + KVM
+    - distro: "rocky-9"
+      hypervisor: "kvm"
+      netsim: "inetsim"
+      guests: ["win10", "rocky9", "alma9"]
+      labels: ["rhel", "kvm", "rocky"]
+
+    # Alma 9 + KVM
+    - distro: "alma-9"
+      hypervisor: "kvm"
+      netsim: "inetsim"
+      guests: ["win10", "alma9", "rocky9"]
+      labels: ["rhel", "kvm", "alma"]
+
+    # Ubuntu 22.04 + ESXi
+    - distro: "ubuntu-22.04"
+      hypervisor: "esxi"
+      netsim: "inetsim"
+      guests: ["win10", "ubuntu2204", "rocky9"]
+      labels: ["ubuntu", "esxi"]
+      requires: ["govc", "ESXi_HOST"]
+
+    # Rocky 9 + ESXi
+    - distro: "rocky-9"
+      hypervisor: "esxi"
+      netsim: "inetsim"
+      guests: ["win10", "rocky9", "alma9"]
+      labels: ["rhel", "esxi"]
+      requires: ["govc", "ESXi_HOST"]
+
+    # Ubuntu 22.04 + VirtualBox
+    - distro: "ubuntu-22.04"
+      hypervisor: "virtualbox"
+      netsim: "inetsim"
+      guests: ["win10", "ubuntu2204", "rocky9"]
+      labels: ["ubuntu", "virtualbox"]
+      requires: ["VirtualBox"]
+
+    # Ubuntu 22.04 + KVM + FakeNet (alternative netsim)
+    - distro: "ubuntu-22.04"
+      hypervisor: "kvm"
+      netsim: "fakenet"
+      guests: ["win10", "ubuntu2204", "rocky9"]
+      labels: ["ubuntu", "kvm", "fakenet"]
+
+# Guest sets for different use cases
+guest_sets:
+  minimal:
+    - "win10"
+    - "ubuntu2204"
+  standard:
+    - "win10"
+    - "ubuntu2204"
+    - "rocky9"
+  extended:
+    - "win10"
+    - "win11"
+    - "ubuntu2204"
+    - "ubuntu2404"
+    - "debian12"
+    - "rocky9"
+    - "alma9"
+    - "rhel9"
+    - "fedora39"
+  windows_only:
+    - "win10"
+    - "win11"
+    - "win2019"
+    - "win2022"
+  linux_only:
+    - "ubuntu2204"
+    - "ubuntu2404"
+    - "debian12"
+    - "rocky9"
+    - "alma9"
+    - "rhel9"
+    - "fedora39"
+
+# CAPE versions to test
+cape_versions:
+  - "master"           # Latest development
+  - "v2.5"             # Stable release (64-bit agent support)
+  - "v2.4"             # Previous stable (32-bit agent only)
+
+# Validation steps after deployment
+validation:
+  - name: "host_services"
+    description: "Verify all host services are running"
+    script: "test-host-services.sh"
+
+  - name: "guest_agents"
+    description: "Verify all guest agents respond on port 8000"
+    script: "test-guest-agents.sh"
+
+  - name: "sample_submission"
+    description: "Submit a harmless test sample and verify analysis completes"
+    script: "test-sample-submission.sh"
+
+  - name: "snapshot_restore"
+    description: "Restore snapshot and verify agent comes back up"
+    script: "test-snapshot-restore.sh"
+
+# Artifact retention
+artifacts:
+  keep_days: 30
+  keep_bundles: 5
+  upload_to: "s3://capev2-airgap-bundles/{{distro}}/{{hypervisor}}/{{cape_version}}/"
+
+# Notification
+notifications:
+  on_failure:
+    - "slack: #capev2-alerts"
+    - "email: security-team@example.com"
+  on_success:
+    - "slack: #capev2-builds"

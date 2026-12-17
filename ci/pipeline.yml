@@ -1,0 +1,263 @@
+# =============================================================================
+# GitHub Actions Pipeline for CAPEv2 Air-Gapped Build Matrix
+# =============================================================================
+name: CAPEv2 Air-Gapped Build Matrix
+
+on:
+  workflow_dispatch:
+    inputs:
+      cape_ref:
+        description: 'CAPE git ref (branch, tag, commit)'
+        required: true
+        default: 'master'
+      distro:
+        description: 'Distro to build for (or "all" for matrix)'
+        required: true
+        default: 'all'
+      hypervisor:
+        description: 'Hypervisor to build for (or "all" for matrix)'
+        required: true
+        default: 'all'
+      guest_set:
+        description: 'Guest set to include'
+        required: true
+        default: 'standard'
+      dry_run:
+        description: 'Skip actual bundle creation'
+        required: false
+        default: 'false'
+        type: boolean
+
+  schedule:
+    - cron: '0 2 * * 0'  # Weekly on Sunday 2 AM UTC
+
+  push:
+    branches: [main]
+    paths:
+      - 'ci/**'
+      - 'stages/**'
+      - 'lib/**'
+      - 'drivers/**'
+      - 'guest-prep/**'
+      - 'config/**'
+
+env:
+  BUNDLE_DIR: /srv/capev2-bundle
+  CAPE_DIR: /opt/CAPEv2
+  CAPE_USER: cape
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Determine matrix from ci/matrix.yaml
+  # ---------------------------------------------------------------------------
+  determine-matrix:
+    name: Determine Build Matrix
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set-matrix.outputs.matrix }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Parse matrix.yaml
+        id: set-matrix
+        run: |
+          python3 <<'PY'
+          import yaml, json, os, sys
+
+          with open('ci/matrix.yaml') as f:
+              data = yaml.safe_load(f)
+
+          matrix = []
+          for entry in data['matrix']['include']:
+              # Filter by workflow_dispatch inputs
+              distro_filter = '${{ github.event.inputs.distro }}'
+              hv_filter = '${{ github.event.inputs.hypervisor }}'
+
+              if distro_filter != 'all' and entry['distro'] != distro_filter:
+                  continue
+              if hv_filter != 'all' and entry['hypervisor'] != hv_filter:
+                  continue
+
+              matrix.append({
+                  'distro': entry['distro'],
+                  'hypervisor': entry['hypervisor'],
+                  'netsim': entry['netsim'],
+                  'guests': entry['guests'],
+                  'labels': entry['labels'],
+                  'cape_ref': '${{ github.event.inputs.cape_ref }}',
+                  'guest_set': '${{ github.event.inputs.guest_set }}',
+                  'dry_run': '${{ github.event.inputs.dry_run }}'
+              })
+
+          print(f"matrix={json.dumps(matrix)}")
+          PY
+        shell: bash
+
+  # ---------------------------------------------------------------------------
+  # Build job - runs on self-hosted runners with appropriate hypervisor
+  # ---------------------------------------------------------------------------
+  build:
+    name: Build ${{ matrix.distro }}/${{ matrix.hypervisor }}
+    needs: determine-matrix
+    runs-on: [self-hosted, ${{ matrix.distro }}, ${{ matrix.hypervisor }}]
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.determine-matrix.outputs.matrix) }}
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up environment
+        run: |
+          echo "BUNDLE_DIR=/srv/capev2-bundle" >> $GITHUB_ENV
+          echo "CAPE_DIR=/opt/CAPEv2" >> $GITHUB_ENV
+          echo "CAPE_USER=cape" >> $GITHUB_ENV
+          echo "DISTRO=${{ matrix.distro }}" >> $GITHUB_ENV
+          echo "HYPERVISOR=${{ matrix.hypervisor }}" >> $GITHUB_ENV
+          echo "NETSIM=${{ matrix.netsim }}" >> $GITHUB_ENV
+          echo "CAPE_REF=${{ matrix.cape_ref }}" >> $GITHUB_ENV
+
+      - name: Install base dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y \
+            git curl ca-certificates python3 python3-venv python3-pip \
+            jq yq || \
+          sudo dnf install -y \
+            git curl ca-certificates python3 python3-venv python3-pip \
+            jq yq
+
+      - name: Configure distro-specific settings
+        run: |
+          # Source distro config to get package names
+          source "distro/${{ matrix.distro }}.conf"
+          echo "EXTRA_PKGS=$EXTRA_DEBS $EXTRA_RPMS" >> $GITHUB_ENV
+          echo "DISTRO_FAMILY=$(distro_id)" >> $GITHUB_ENV
+
+      - name: Run stage-online.sh prepare
+        if: ${{ matrix.dry_run == 'false' }}
+        run: |
+          sudo -E ./stages/stage-online.sh -c config/capev2-airgap.conf prepare
+
+      - name: Run stage-online.sh install-kvm
+        if: ${{ matrix.dry_run == 'false' }}
+        run: |
+          sudo -E ./stages/stage-online.sh -c config/capev2-airgap.conf install-kvm
+        env:
+          GOVC_URL: ${{ secrets.GOVC_URL }}
+          GOVC_DATACENTER: ${{ secrets.GOVC_DATACENTER }}
+          GOVC_DATASTORE: ${{ secrets.GOVC_DATASTORE }}
+          GOVC_NETWORK: ${{ secrets.GOVC_NETWORK }}
+
+      - name: Reboot after KVM install
+        if: ${{ matrix.dry_run == 'false' && matrix.hypervisor == 'kvm' }}
+        run: |
+          echo "Rebooting for KVM kernel modules..."
+          sudo reboot
+          sleep 120
+
+      - name: Run stage-online.sh install-cape
+        if: ${{ matrix.dry_run == 'false' }}
+        run: |
+          sudo -E ./stages/stage-online.sh -c config/capev2-airgap.conf install-cape
+
+      - name: Reboot after CAPE install
+        if: ${{ matrix.dry_run == 'false' }}
+        run: |
+          echo "Rebooting after CAPE install..."
+          sudo reboot
+          sleep 60
+
+      - name: Run stage-online.sh collect
+        if: ${{ matrix.dry_run == 'false' }}
+        run: |
+          sudo -E ./stages/stage-online.sh -c config/capev2-airgap.conf collect
+
+      - name: Verify bundle
+        if: ${{ matrix.dry_run == 'false' }}
+        run: |
+          sha256sum -c /srv/capev2-bundle.tar.sha256
+          ls -lh /srv/capev2-bundle.tar
+
+      - name: Upload bundle artifact
+        if: ${{ matrix.dry_run == 'false' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: capev2-bundle-${{ matrix.distro }}-${{ matrix.hypervisor }}
+          path: |
+            /srv/capev2-bundle.tar
+            /srv/capev2-bundle.tar.sha256
+          retention-days: 30
+
+      - name: Run acceptance tests
+        if: ${{ matrix.dry_run == 'false' }}
+        run: |
+          sudo -E ./install-offline.sh -c config/capev2-airgap.conf host
+          sudo reboot
+          sleep 60
+          sudo -E ./install-offline.sh -c config/capev2-airgap.conf vm
+          # Manual guest prep would happen here in real deployment
+          # For CI, we test with pre-built guest images
+          sudo -E ./ci/test-acceptance.sh
+
+      - name: Cleanup
+        if: always()
+        run: |
+          sudo ./install-offline.sh -c config/capev2-airgap.sh status || true
+
+  # ---------------------------------------------------------------------------
+  # Release job - create GitHub release with bundles
+  # ---------------------------------------------------------------------------
+  release:
+    name: Create Release
+    needs: [determine-matrix, build]
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run == 'false'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download all bundles
+        uses: actions/download-artifact@v4
+        with:
+          path: ./bundles
+          pattern: capev2-bundle-*
+          merge-multiple: true
+
+      - name: Create release
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: capev2-bundle-${{ github.run_number }}
+          name: "CAPEv2 Air-Gapped Bundles #${{ github.run_number }}"
+          body: |
+            Automated build from ${{ github.sha }}
+            
+            CAPE Ref: ${{ github.event.inputs.cape_ref }}
+            Guest Set: ${{ github.event.inputs.guest_set }}
+            
+            ## Bundles
+            | Distro | Hypervisor | NetSim | Size | SHA256 |
+            |--------|------------|--------|------|--------|
+            ${{ steps.list-bundles.outputs.table }}
+          files: ./bundles/*.tar*
+          draft: false
+          prerelease: false
+
+      - name: Generate bundle table
+        id: list-bundles
+        run: |
+          table=""
+          for f in ./bundles/*.tar; do
+            [[ -f $f ]] || continue
+            basename=$(basename "$f")
+            sha=$(sha256sum "$f" | cut -d' ' -f1)
+            size=$(du -h "$f" | cut -f1)
+            # Parse distro/hv from filename
+            distro_hv=$(echo "$basename" | sed 's/capev2-bundle-//; s/.tar//')
+            distro=$(echo "$distro_hv" | cut -d'-' -f1-2)
+            hv=$(echo "$distro_hv" | cut -d'-' -f3)
+            netsim="inetsim"
+            table+="| $distro | $hv | $netsim | $size | $sha |\n"
+          done
+          echo "table=$table" >> $GITHUB_OUTPUT

@@ -1,0 +1,36 @@
+# CAPEv2 Air-Gap Build Kit GitIgnore
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# CAPE files
+storage/
+log/
+*.log
+*.pyc
+__pycache__/
+.venv/
+
+# Staging/Bundle artifacts
+.staging-state/
+*.tar
+*.tar.gz
+*.sha256
+SHA256SUMS
+debs/
+rpms/
+wheels/
+wheels-poetry/
+guest/windows/python-*.exe
+guest/windows/wheels/
+guest/linux/debs/
+guest/linux/rpms/
+
+# Local configuration overrides
+config/local_*.conf
+capev2-airgap.conf.local
+
+# Temp files
+*.tmp
+*~
