@@ -15,6 +15,7 @@ theme:
 
 nav:
   - Home: index.md
+  - Quick Start: QUICKSTART.md
   - Architecture: ARCHITECTURE.md
   - Operations Guide: OPERATIONS.md
   - Hardening & Security: HARDENING.md

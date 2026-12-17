@@ -312,6 +312,10 @@ collect_python() {
     uvbin=$(cape_run "command -v uv" | tail -1)
     [[ -x $uvbin ]] && cp "$uvbin" "$BUNDLE_DIR/tools/uv" || warn "uv binary not found"
   fi
+  
+  # Bundle TUI dependencies (textual, rich) for offline cape-tui install
+  log "  bundling TUI dependencies (textual, rich)"
+  "$venv_py" -m pip wheel -w "$wh" textual rich
 }
 
 collect_guest() {

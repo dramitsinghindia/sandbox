@@ -291,6 +291,7 @@ phase_host() {
   step_netsim
   intel_install_all || warn "Threat intelligence installation failed; continuing without intel"
   [[ $INSTALL_CAPE_THEME == yes ]] && install_theme || true
+  install_tui || true
   log "Host setup complete. REBOOT, then run: $0 vm"
 }
 
@@ -460,8 +461,53 @@ phase_status() {
 }
 
 # -----------------------------------------------------------------------------
-# Main
+# TUI Installation
 # -----------------------------------------------------------------------------
+install_tui() {
+  log "Installing CAPE TUI dashboard..."
+  
+  # Install python3 and pip if missing
+  if ! command -v python3 >/dev/null; then
+    pkg_install python3 python3-pip
+  fi
+  
+  # Install textual
+  pip3 install --no-index --find-links=/srv/capev2-bundle/wheels textual rich 2>/dev/null || \
+    pip3 install textual rich
+  
+  # Copy TUI script
+  local tui_src="/srv/capev2-bundle/tools/tui/cape-tui.py"
+  local tui_dest="/usr/local/bin/cape-tui"
+  
+  if [[ -f "$tui_src" ]]; then
+    cp "$tui_src" "$tui_dest"
+    chmod +x "$tui_dest"
+    log "TUI installed at $tui_dest"
+  else
+    warn "TUI source not found at $tui_src"
+  fi
+  
+  # Create systemd service for auto-start (optional)
+  cat > /etc/systemd/system/cape-tui.service <<'EOF'
+[Unit]
+Description=CAPEv2 TUI Dashboard
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/cape-tui
+Restart=on-failure
+User=cape
+Environment=TERM=xterm-256color
+
+[Install]
+WantedBy=multi-user.target
+EOF
+  
+  log "TUI systemd service created (run 'systemctl enable cape-tui' to auto-start)"
+}
+
+export -f install_tui
 while getopts ":c:b:h" opt; do
   case $opt in
     c) CONFIG="$OPTARG";; b) OPT_BUNDLE="$OPTARG";; *) usage;;
