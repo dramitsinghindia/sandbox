@@ -1,0 +1,16 @@
+# ShellCheck configuration
+# Enterprise standards: require quoting, check for portability, and avoid bashisms in /bin/sh
+
+# Enable all checks
+enable-all
+
+# Exclude specific non-critical warnings
+# SC1090: Can't follow non-constant source. (We use dynamic sourcing for drivers)
+# SC1091: Not following sourced file.
+disable=SC1090,SC1091
+
+# Enforce bash as the shell
+shell=bash
+
+# Check for unquoted variables
+check-setu-vars=true

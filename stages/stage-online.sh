@@ -365,6 +365,7 @@ finalize_bundle() {
   [[ -f ${SCRIPT_DIR}/../README.md ]] && cp "${SCRIPT_DIR}/../README.md" "$BUNDLE_DIR/scripts/"
 
   date -u +%FT%TZ > "$META/built-at"
+  generate_sbom
   generate_bundle_checksums
   create_transfer_tarball
 }

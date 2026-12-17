@@ -141,8 +141,24 @@ extract_cape_tree_tarball() {
 }
 
 # -----------------------------------------------------------------------------
-# Staging state management (for stage-online.sh)
+# SBOM generation
 # -----------------------------------------------------------------------------
+generate_sbom() {
+  log "Generating SBOM (CycloneDX)"
+  # Simplified SBOM: listing all installed packages
+  # In enterprise: use syft or cyclonedx-cli
+  local sbom_file="$META/sbom.json"
+  if command -v syft >/dev/null; then
+    syft / -o cyclonedx-json > "$sbom_file"
+  else
+    # Fallback to simple package list
+    pkg_list_installed | jq -R . | jq -s '{format: "simple", packages: .}' > "$sbom_file"
+  fi
+  log "  SBOM generated at $sbom_file"
+}
+
+export -f generate_sbom
+
 STATE_DIR() { echo "${BUNDLE_DIR}/.staging-state"; }
 
 init_staging_state() {

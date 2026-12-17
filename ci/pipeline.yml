@@ -48,10 +48,34 @@ env:
 
 jobs:
   # ---------------------------------------------------------------------------
+  # Lint and Unit Tests
+  # ---------------------------------------------------------------------------
+  lint-and-test:
+    name: Lint and Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install ShellCheck and BATS
+        run: |
+          sudo apt-get update && sudo apt-get install -y shellcheck bats
+
+      - name: Run ShellCheck
+        run: |
+          # Use find to check all shell scripts
+          find . -name "*.sh" -not -path "*/.staging-state/*" -exec shellcheck {} +
+
+      - name: Run BATS Unit Tests
+        run: |
+          bats tests/unit/test_core.sh
+
+  # ---------------------------------------------------------------------------
   # Determine matrix from ci/matrix.yaml
   # ---------------------------------------------------------------------------
   determine-matrix:
     name: Determine Build Matrix
+    needs: lint-and-test
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
@@ -201,6 +225,21 @@ jobs:
           # Manual guest prep would happen here in real deployment
           # For CI, we test with pre-built guest images
           sudo -E ./ci/test-acceptance.sh
+
+      - name: Collect Diagnostics on Failure
+        if: failure()
+        run: |
+          sudo -E ./tools/diagnostics.sh
+          # Move diagnostic tarball to current directory for artifact upload
+          sudo mv /tmp/cape-diag-*.tar.gz .
+
+      - name: Upload Diagnostics Artifact
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capev2-diagnostics-${{ matrix.distro }}-${{ matrix.hypervisor }}
+          path: cape-diag-*.tar.gz
+          retention-days: 7
 
       - name: Cleanup
         if: always()
