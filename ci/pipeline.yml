@@ -199,6 +199,11 @@ jobs:
         run: |
           sudo -E ./stages/stage-online.sh -c config/capev2-airgap.conf collect
 
+      - name: Sync Threat Intelligence (MISP / YARA / Sigma)
+        if: ${{ matrix.dry_run == 'false' }}
+        run: |
+          sudo -E ./intel/intel-driver.sh intel_sync_all
+
       - name: Verify bundle
         if: ${{ matrix.dry_run == 'false' }}
         run: |

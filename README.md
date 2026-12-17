@@ -10,6 +10,8 @@ A professional-grade, driver-based framework for deploying **CAPEv2** malware an
 *   **Automated Guest Prep**: Unified Linux prep (`prep-generic.sh`) and modern Windows 64-bit support.
 *   **Reproducible Builds**: Staging captures exact package versions, filesystem overlays, and Python wheels to ensure target environment parity.
 *   **CI/CD Ready**: Includes a matrix-based GitHub Actions pipeline for automated bundle generation and acceptance testing.
+*   **Threat Intelligence**: Integrated **MISP** IOC syncing, **YARA** rule management, and **Sigma** rule conversion for offline malware detection.
+*   **GUI Customization**: Enterprise CAPEv2 web theme with air-gap visual indicators and organizational branding support.
 
 ## Documentation
 
@@ -20,6 +22,8 @@ A beautiful, hosted version of this documentation is automatically deployed to y
 - [Operations Guide](docs/OPERATIONS.md)
 - [Hardening & Security](docs/HARDENING.md)
 - [Advanced Orchestration](docs/ADVANCED_ORCHESTRATION.md)
+- [Threat Intelligence](docs/THREAT_INTEL.md)
+- [GUI Customization](docs/GUI_CUSTOMIZATION.md)
 
 ## Getting Started
 

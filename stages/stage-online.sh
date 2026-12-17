@@ -25,6 +25,7 @@ CONFIG="${SCRIPT_DIR}/../config/capev2-airgap.conf"
 # -----------------------------------------------------------------------------
 source "${SCRIPT_DIR}/../lib/core.sh"
 source "${SCRIPT_DIR}/../lib/bundle.sh"
+source "${SCRIPT_DIR}/../intel/intel-driver.sh"
 
 # -----------------------------------------------------------------------------
 # Logging & utilities
@@ -379,6 +380,7 @@ phase_collect() {
   collect_cape_tree
   collect_python
   collect_guest
+  intel_sync_all || warn "Threat intelligence sync failed; bundle will proceed without intel"
   finalize_bundle
 }
 

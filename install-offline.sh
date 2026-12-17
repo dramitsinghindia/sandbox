@@ -31,6 +31,8 @@ OPT_BUNDLE=""
 # -----------------------------------------------------------------------------
 source "${SCRIPT_DIR}/lib/core.sh"
 source "${SCRIPT_DIR}/lib/bundle.sh"
+source "${SCRIPT_DIR}/intel/intel-driver.sh"
+source "${SCRIPT_DIR}/gui/theme-install.sh"
 
 # -----------------------------------------------------------------------------
 # Logging & utilities
@@ -287,6 +289,8 @@ phase_host() {
   step_configure
   step_network
   step_netsim
+  intel_install_all || warn "Threat intelligence installation failed; continuing without intel"
+  [[ $INSTALL_CAPE_THEME == yes ]] && install_theme || true
   log "Host setup complete. REBOOT, then run: $0 vm"
 }
 

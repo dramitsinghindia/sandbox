@@ -19,6 +19,8 @@ nav:
   - Operations Guide: OPERATIONS.md
   - Hardening & Security: HARDENING.md
   - Advanced Orchestration: ADVANCED_ORCHESTRATION.md
+  - Threat Intelligence: THREAT_INTEL.md
+  - GUI Customization: GUI_CUSTOMIZATION.md
 
 markdown_extensions:
   - admonition

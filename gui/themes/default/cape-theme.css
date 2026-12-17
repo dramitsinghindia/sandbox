@@ -1,0 +1,96 @@
+/* ============================================================================
+   CAPEv2 Custom Theme - Enterprise Malware Analysis Lab
+   Applied to CAPEv2 web interface for visual hardening and branding.
+   ============================================================================ */
+
+/* Brand colors */
+:root {
+  --cape-primary: #1a237e;
+  --cape-secondary: #303f9f;
+  --cape-accent: #ff6f00;
+  --cape-bg: #f5f5f5;
+  --cape-surface: #ffffff;
+  --cape-text: #212121;
+  --cape-danger: #d32f2f;
+  --cape-success: #388e3c;
+  --cape-warning: #f9a825;
+}
+
+/* Global body */
+body {
+  background-color: var(--cape-bg) !important;
+  color: var(--cape-text) !important;
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+}
+
+/* Navbar branding */
+.navbar {
+  background: linear-gradient(135deg, var(--cape-primary), var(--cape-secondary)) !important;
+  border-bottom: 4px solid var(--cape-accent) !important;
+}
+
+.navbar-brand {
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  font-size: 1.25rem !important;
+}
+
+.navbar-brand::before {
+  content: "[CAPE] ";
+  color: var(--cape-accent);
+}
+
+/* Sidebar / navigation */
+.sidebar, .nav-pills .nav-link.active {
+  background-color: var(--cape-surface) !important;
+  border-right: 1px solid #e0e0e0 !important;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--cape-primary) !important;
+  border-color: var(--cape-primary) !important;
+}
+
+.btn-primary:hover {
+  background-color: var(--cape-secondary) !important;
+  border-color: var(--cape-secondary) !important;
+}
+
+.btn-danger {
+  background-color: var(--cape-danger) !important;
+  border-color: var(--cape-danger) !important;
+}
+
+/* Status badges */
+.badge {
+  font-weight: 600 !important;
+  padding: 0.5em 0.75em !important;
+}
+
+.badge-success { background-color: var(--cape-success) !important; }
+.badge-danger  { background-color: var(--cape-danger) !important; }
+.badge-warning { background-color: var(--cape-warning) !important; color: #000 !important; }
+
+/* Table headers */
+.table thead {
+  background-color: var(--cape-primary) !important;
+  color: #fff !important;
+}
+
+/* Footer branding */
+footer {
+  background: linear-gradient(135deg, var(--cape-primary), var(--cape-secondary)) !important;
+  color: #fff !important;
+  padding: 1.5rem 0 !important;
+}
+
+/* Air-gap indicator banner */
+.airgap-banner {
+  background: #fff3e0;
+  border-left: 5px solid var(--cape-accent);
+  padding: 10px 15px;
+  margin: 1rem 0;
+  font-weight: 600;
+  color: #bf360c;
+}
