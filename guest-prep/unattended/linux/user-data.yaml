@@ -1,0 +1,26 @@
+#cloud-config
+autoinstall:
+  version: 1
+  identity:
+    hostname: cape-linux-guest
+    password: "$6$exXG6S12$/82/E4V8Y.L#8/82/E4V8Y.L#8/82/E4V8Y.L#8/82/E4V8Y.L#8/82/E4V8Y.L#8/82/E4V8Y.L#8/" # password: cape
+    username: cape
+  locale: en_US
+  keyboard:
+    layout: us
+  ssh:
+    install-server: true
+    allow-pw: true
+  packages:
+    - python3
+    - curl
+    - openssh-server
+  late-commands:
+    - curtin in-target -- target mount /dev/disk/by-label/CAPEGUEST /mnt
+    - curtin in-target -- target bash /mnt/prep-generic.sh
+    - curtin in-target -- target umount /mnt
+  storage:
+    layout:
+      name: direct
+  user-data:
+    package_upgrade: false
