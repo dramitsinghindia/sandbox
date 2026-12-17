@@ -1,0 +1,29 @@
+site_name: CAPEv2 Air-Gap Build Kit
+site_description: Enterprise-grade, modular air-gapped malware analysis lab deployment kit.
+site_author: Security Engineering Team
+
+theme:
+  name: material
+  palette:
+    primary: indigo
+    accent: deep orange
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.tabs
+    - search.highlight
+
+nav:
+  - Home: index.md
+  - Architecture: ARCHITECTURE.md
+  - Operations Guide: OPERATIONS.md
+  - Hardening & Security: HARDENING.md
+  - Advanced Orchestration: ADVANCED_ORCHESTRATION.md
+
+markdown_extensions:
+  - admonition
+  - codehilite
+  - def_list
+  - footnotes
+  - toc:
+      permalink: true

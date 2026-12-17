@@ -13,7 +13,13 @@ A professional-grade, driver-based framework for deploying **CAPEv2** malware an
 
 ## Documentation
 
-Full architectural details, driver interfaces, and extension guides are available in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+A beautiful, hosted version of this documentation is automatically deployed to your GitHub Pages site. You can also view the raw documentation in the `docs/` folder:
+
+- [Documentation Index](docs/index.md)
+- [Architecture Overview](docs/ARCHITECTURE.md)
+- [Operations Guide](docs/OPERATIONS.md)
+- [Hardening & Security](docs/HARDENING.md)
+- [Advanced Orchestration](docs/ADVANCED_ORCHESTRATION.md)
 
 ## Getting Started
 
