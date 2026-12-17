@@ -71,3 +71,13 @@ See [docs/EXTENDING.md](docs/EXTENDING.md) for instructions on adding new driver
 
 ## License
 MIT (or reference the original CAPEv2 license)
+
+## Contributors
+
+<table>
+  <tr>
+    <td align="center"><a href="https://github.com/dramitsinghindia"><img src="https://github.com/dramitsinghindia.png" width="100px;" alt=""/><br /><sub><b>dramitsinghindia</b></sub></a><br />?? ?? ?? ??? ?? ??</td>
+  </tr>
+</table>
+
+See [CONTRIBUTORS.md](CONTRIBUTORS.md) for full contributor details.
